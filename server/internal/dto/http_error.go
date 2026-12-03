@@ -74,6 +74,18 @@ func WriteWorkflowConfigurationError(c *gin.Context, err error) bool {
 	return true
 }
 
+// WriteFieldViolationError writes one canonical google.rpc.BadRequest-style
+// diagnostic with an exact field path. It is the shared boundary for
+// caller-correctable request problems that need to be located, not just
+// rejected; the caller must pass a boundary-safe description.
+func WriteFieldViolationError(c *gin.Context, status int, code, message string, violation WorkflowFieldViolation) {
+	detail := workflowBadRequestDetail{
+		Type:            "type.googleapis.com/google.rpc.BadRequest",
+		FieldViolations: []WorkflowFieldViolation{violation},
+	}
+	ErrorWithTypedDetails(c, status, code, message, nil, detail)
+}
+
 // WriteContextError writes the canonical synchronous-operation response for a
 // wrapped caller cancellation or deadline. It returns false for all other
 // errors so handlers can continue their ordinary business-error mapping.

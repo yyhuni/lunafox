@@ -225,6 +225,7 @@ func (stub handlerWorkflowReaderStub) GetScanWorkflowManifest(context.Context, s
 
 type handlerEnginePackageReaderStub struct {
 	packages map[string]service.ScanCreateEnginePackage
+	err      error
 }
 
 type handlerConfigResourceResolverStub struct{ err error }
@@ -240,10 +241,16 @@ func (stub handlerConfigResourceResolverStub) ResolveConfigResource(_ context.Co
 }
 
 func (stub handlerEnginePackageReaderStub) ListEnginePackagesByID() (map[string]service.ScanCreateEnginePackage, error) {
+	if stub.err != nil {
+		return nil, stub.err
+	}
 	return stub.packages, nil
 }
 
 func (stub handlerEnginePackageReaderStub) LoadExactPackage(_ context.Context, identity service.PlanTaskPackageIdentity) (service.PlanTaskPackage, error) {
+	if stub.err != nil {
+		return service.PlanTaskPackage{}, stub.err
+	}
 	entry, ok := stub.packages[identity.EngineID]
 	if !ok {
 		return service.PlanTaskPackage{}, fmt.Errorf("package %q not found", identity.EngineID)
@@ -255,6 +262,9 @@ func (stub handlerEnginePackageReaderStub) LoadExactPackage(_ context.Context, i
 }
 
 func (stub handlerEnginePackageReaderStub) LoadEnginePackage(_ context.Context, engineID string) (service.ScanCreateEnginePackage, error) {
+	if stub.err != nil {
+		return service.ScanCreateEnginePackage{}, stub.err
+	}
 	entry, ok := stub.packages[engineID]
 	if !ok {
 		return service.ScanCreateEnginePackage{}, fmt.Errorf("package %q not found", engineID)
@@ -302,6 +312,13 @@ func handlerTestResourceEnginePackage(engineID string) service.ScanCreateEngineP
 
 func newTestResourceScanFacade(t *testing.T, resolver service.ConfigResourceResolver) (*service.ScanFacade, *handlerCreateStoreCaptureStub) {
 	t.Helper()
+	return newResourceScanFacade(t, resolver, handlerEnginePackageReaderStub{packages: map[string]service.ScanCreateEnginePackage{
+		"engine.lunafox.subdomain_discovery": handlerTestResourceEnginePackage("engine.lunafox.subdomain_discovery"),
+	}})
+}
+
+func newResourceScanFacade(t *testing.T, resolver service.ConfigResourceResolver, packageReader handlerEnginePackageReaderStub) (*service.ScanFacade, *handlerCreateStoreCaptureStub) {
+	t.Helper()
 	store := &handlerCreateStoreCaptureStub{nextID: 41}
 	manifest := service.ScanCreateWorkflowManifest{
 		ScanWorkflowID: "default",
@@ -310,9 +327,6 @@ func newTestResourceScanFacade(t *testing.T, resolver service.ConfigResourceReso
 			Steps:   []service.ScanCreateWorkflowStep{{StepID: "subdomain_discovery", EngineID: "engine.lunafox.subdomain_discovery"}},
 		}},
 	}
-	packageReader := handlerEnginePackageReaderStub{packages: map[string]service.ScanCreateEnginePackage{
-		"engine.lunafox.subdomain_discovery": handlerTestResourceEnginePackage("engine.lunafox.subdomain_discovery"),
-	}}
 	createService := service.NewScanCreateService(
 		store,
 		func(_ context.Context, id int) (*service.TargetRef, error) {
@@ -801,6 +815,137 @@ func TestPinnedScanCreateReturnsExplicitLicensePrecondition(t *testing.T) {
 			}
 			if recorder.Code != http.StatusBadRequest || response.Error.Status != "FAILED_PRECONDITION" || len(response.Error.Details) != 1 || response.Error.Details[0].Reason != "AGENT_LICENSE_RESTRICTED" || response.Error.Details[0].Type != "type.googleapis.com/google.rpc.ErrorInfo" {
 				t.Fatalf("restricted create response = %d %s", recorder.Code, recorder.Body.String())
+			}
+		})
+	}
+}
+
+func TestCreateHandlersLocateInvalidEngineConfigResourceField(t *testing.T) {
+	field := `configuration.steps["subdomain_discovery"].engineConfig.recon.wordlist`
+	resolver := handlerConfigResourceResolverStub{err: &service.ConfigResourceInputError{
+		Field: field, ResourceKind: "wordlist", ResourceName: "resolvers.txt",
+		Err: errors.New("wordlist name must be canonical"),
+	}}
+	for _, operation := range []struct {
+		name  string
+		path  string
+		body  string
+		route func(*gin.Engine, *ScanHandler)
+	}{
+		{
+			name: "quick", path: "/v1/scans:quickCreate",
+			body: `{"targets":["example.com"],"scanWorkflow":"scanWorkflows/default","inputSource":"scanSnapshot","configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{"recon":{"enabled":true,"timeout":3600,"wordlist":"resolvers.txt"}}}}}}`,
+			route: func(engine *gin.Engine, handler *ScanHandler) {
+				engine.POST("/v1/scans:quickCreate", handler.CreateQuick)
+			},
+		},
+		{
+			name: "batch", path: "/v1/scans:batchCreate",
+			body: `{"requests":[{"target":"targets/7"}],"scanWorkflow":"scanWorkflows/default","inputSource":"scanSnapshot","configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{"recon":{"enabled":true,"timeout":3600,"wordlist":"resolvers.txt"}}}}}}`,
+			route: func(engine *gin.Engine, handler *ScanHandler) {
+				engine.POST("/v1/scans:batchCreate", handler.BatchCreate)
+			},
+		},
+	} {
+		t.Run(operation.name, func(t *testing.T) {
+			facade, store := newTestResourceScanFacade(t, resolver)
+			gin.SetMode(gin.TestMode)
+			engine := gin.New()
+			handler := NewScanHandler(facade, ScanHistoryRetentionPolicy{})
+			operation.route(engine, handler)
+			recorder := doJSONRequest(engine, http.MethodPost, operation.path, operation.body, "application/json")
+			if recorder.Code != http.StatusBadRequest {
+				t.Fatalf("expected 400, got %d: %s", recorder.Code, recorder.Body.String())
+			}
+			var response struct {
+				Error struct {
+					Status  string `json:"status"`
+					Details []struct {
+						Type            string `json:"@type"`
+						Reason          string `json:"reason"`
+						FieldViolations []struct {
+							Field       string `json:"field"`
+							Description string `json:"description"`
+						} `json:"fieldViolations"`
+					} `json:"details"`
+				} `json:"error"`
+			}
+			if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+				t.Fatalf("decode error response: %v", err)
+			}
+			if response.Error.Status != "INVALID_ARGUMENT" || len(response.Error.Details) != 2 {
+				t.Fatalf("unexpected error shape: %s", recorder.Body.String())
+			}
+			if response.Error.Details[0].Reason != "ENGINE_CONFIG_INVALID" {
+				t.Fatalf("expected ENGINE_CONFIG_INVALID ErrorInfo, got %s", recorder.Body.String())
+			}
+			violationDetail := response.Error.Details[1]
+			if violationDetail.Type != "type.googleapis.com/google.rpc.BadRequest" || len(violationDetail.FieldViolations) != 1 {
+				t.Fatalf("expected BadRequest field violations, got %s", recorder.Body.String())
+			}
+			if got := violationDetail.FieldViolations[0]; got.Field != field || got.Description == "" {
+				t.Fatalf("field violation = %+v", got)
+			}
+			if store.scan != nil {
+				t.Fatalf("invalid configuration reached persistence: %#v", store.scan)
+			}
+		})
+	}
+}
+
+func TestCreateHandlersReportEnginePackageDependencyFailure(t *testing.T) {
+	packageReader := handlerEnginePackageReaderStub{err: errors.New("open /srv/private/packages/subdomain: no such file")}
+	for _, operation := range []struct {
+		name  string
+		path  string
+		body  string
+		route func(*gin.Engine, *ScanHandler)
+	}{
+		{
+			name: "quick", path: "/v1/scans:quickCreate",
+			body: `{"targets":["example.com"],"scanWorkflow":"scanWorkflows/default","inputSource":"scanSnapshot","configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{"recon":{"enabled":true,"timeout":3600,"wordlist":"dns.txt"}}}}}}`,
+			route: func(engine *gin.Engine, handler *ScanHandler) {
+				engine.POST("/v1/scans:quickCreate", handler.CreateQuick)
+			},
+		},
+		{
+			name: "batch", path: "/v1/scans:batchCreate",
+			body: `{"requests":[{"target":"targets/7"}],"scanWorkflow":"scanWorkflows/default","inputSource":"scanSnapshot","configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{"recon":{"enabled":true,"timeout":3600,"wordlist":"dns.txt"}}}}}}`,
+			route: func(engine *gin.Engine, handler *ScanHandler) {
+				engine.POST("/v1/scans:batchCreate", handler.BatchCreate)
+			},
+		},
+	} {
+		t.Run(operation.name, func(t *testing.T) {
+			facade, store := newResourceScanFacade(t, handlerConfigResourceResolverStub{}, packageReader)
+			gin.SetMode(gin.TestMode)
+			engine := gin.New()
+			handler := NewScanHandler(facade, ScanHistoryRetentionPolicy{})
+			operation.route(engine, handler)
+			recorder := doJSONRequest(engine, http.MethodPost, operation.path, operation.body, "application/json")
+			if recorder.Code != http.StatusServiceUnavailable {
+				t.Fatalf("expected 503, got %d: %s", recorder.Code, recorder.Body.String())
+			}
+			var response struct {
+				Error struct {
+					Status  string `json:"status"`
+					Message string `json:"message"`
+					Details []struct {
+						Reason string `json:"reason"`
+					} `json:"details"`
+				} `json:"error"`
+			}
+			if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+				t.Fatalf("decode error response: %v", err)
+			}
+			if response.Error.Status != "UNAVAILABLE" || len(response.Error.Details) == 0 || response.Error.Details[0].Reason != "SCAN_ENGINE_PACKAGE_UNAVAILABLE" {
+				t.Fatalf("unexpected package failure shape: %s", recorder.Body.String())
+			}
+			if strings.Contains(recorder.Body.String(), "/srv/private") {
+				t.Fatalf("package failure leaked internal path: %s", recorder.Body.String())
+			}
+			if store.scan != nil {
+				t.Fatalf("dependency failure reached persistence: %#v", store.scan)
 			}
 		})
 	}

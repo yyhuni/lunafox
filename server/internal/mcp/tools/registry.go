@@ -364,16 +364,29 @@ func toolError(ctx context.Context, err error) (*mcp.CallToolResult, error) {
 			state.Mark(string(failure.Category), "")
 		}
 		text := string(failure.Category) + ": " + failure.Message + " Recovery: " + failure.Recovery
+		// Field-level facts stay optional so existing errors keep their exact
+		// wire shape; a violation adds only boundary-safe location text.
+		errorPayload := map[string]string{
+			"category": string(failure.Category),
+			"message":  failure.Message,
+			"recovery": failure.Recovery,
+		}
+		if failure.Code != "" {
+			errorPayload["code"] = failure.Code
+			text += " Code: " + failure.Code + "."
+		}
+		if failure.Field != "" {
+			errorPayload["field"] = failure.Field
+			text += " Field: " + failure.Field + "."
+		}
+		if failure.Reason != "" {
+			errorPayload["reason"] = failure.Reason
+			text += " Reason: " + failure.Reason + "."
+		}
 		return &mcp.CallToolResult{
-			IsError: true,
-			Content: []mcp.Content{&mcp.TextContent{Text: text}},
-			StructuredContent: map[string]any{
-				"error": map[string]string{
-					"category": string(failure.Category),
-					"message":  failure.Message,
-					"recovery": failure.Recovery,
-				},
-			},
+			IsError:           true,
+			Content:           []mcp.Content{&mcp.TextContent{Text: text}},
+			StructuredContent: map[string]any{"error": errorPayload},
 		}, nil
 	}
 	if state := CallStateFromContext(ctx); state != nil {

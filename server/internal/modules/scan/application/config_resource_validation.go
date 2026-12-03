@@ -276,6 +276,12 @@ func configStepFieldPath(stepID string) string {
 	return fmt.Sprintf("configuration.steps[%q].engineConfig", stepID)
 }
 
+// configParamFieldPath is the canonical engineConfig parameter path shared by
+// scalar and resource-backed diagnostics.
+func configParamFieldPath(stepID, sectionID, paramKey string) string {
+	return fmt.Sprintf("%s.%s.%s", configStepFieldPath(stepID), sectionID, paramKey)
+}
+
 func configResourceFieldPath(stepID, sectionID, paramKey string) string {
-	return fmt.Sprintf("configuration.steps[%q].engineConfig.%s.%s", stepID, sectionID, paramKey)
+	return configParamFieldPath(stepID, sectionID, paramKey)
 }

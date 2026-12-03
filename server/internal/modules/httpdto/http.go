@@ -12,6 +12,7 @@ type PaginatedResponse[T any] = shared.PaginatedResponse[T]
 type ErrorResponse = shared.ErrorResponse
 type ErrorBody = shared.ErrorBody
 type ErrorDetail = shared.ErrorDetail
+type WorkflowFieldViolation = shared.WorkflowFieldViolation
 
 var (
 	BindJSON                        = shared.BindJSON
@@ -28,6 +29,7 @@ var (
 	ErrorWithTypedDetails           = shared.ErrorWithTypedDetails
 	ErrorWithStatusAndTypedDetails  = shared.ErrorWithStatusAndTypedDetails
 	WriteWorkflowConfigurationError = shared.WriteWorkflowConfigurationError
+	WriteFieldViolationError        = shared.WriteFieldViolationError
 	WriteContextError               = shared.WriteContextError
 	BadRequest                      = shared.BadRequest
 	Unauthorized                    = shared.Unauthorized
