@@ -1,9 +1,12 @@
 package adapters
 
 import (
+	"errors"
+	"strings"
 	"testing"
 	"time"
 
+	mcpErrors "github.com/yyhuni/lunafox/server/internal/mcp/errors"
 	scanapp "github.com/yyhuni/lunafox/server/internal/modules/scan/application"
 )
 
@@ -57,4 +60,70 @@ func stringUpper(value string) string {
 		return "FAILED"
 	}
 	return "CANCELLED"
+}
+
+func TestScanStartFailureErrorUsesSharedScanCreateClassification(t *testing.T) {
+	field := `configuration.steps["subdomain_discovery"].engineConfig.resolve.resolvers`
+	for _, test := range []struct {
+		name       string
+		err        error
+		wantTarget error
+		wantCat    mcpErrors.Category
+		wantCode   string
+		wantField  string
+	}{
+		{
+			name:       "schema violation",
+			err:        scanapp.WrapSchemaInvalid(`configuration.steps["subdomain_discovery"]`, "disabled branch only supports enabled", nil),
+			wantTarget: mcpErrors.ErrInvalidInput, wantCat: mcpErrors.CategoryInvalidInput,
+			wantCode: "SCHEMA_INVALID", wantField: `configuration.steps["subdomain_discovery"]`,
+		},
+		{
+			name: "plan configuration failure",
+			err: &scanapp.PlanTaskError{
+				Kind: scanapp.PlanTaskConfigError, Field: field,
+				PublicMessage: "resolve.resolvers: resource name must be canonical",
+				Err:           errors.New("internal detail"),
+			},
+			wantTarget: mcpErrors.ErrInvalidInput, wantCat: mcpErrors.CategoryInvalidInput,
+			wantCode: "ENGINE_CONFIG_INVALID", wantField: field,
+		},
+		{
+			name: "unavailable resource",
+			err: &scanapp.PlanTaskError{Kind: scanapp.PlanTaskResourceError, Err: scanapp.NewConfigResourceUnavailableError(
+				field, "wordlist", "wordlists/2", errors.New("missing /srv/private/wordlists"),
+			)},
+			wantTarget: mcpErrors.ErrInvalidInput, wantCat: mcpErrors.CategoryInvalidInput,
+			wantCode: "ENGINE_CONFIG_RESOURCE_UNAVAILABLE", wantField: field,
+		},
+		{
+			name:       "engine package dependency",
+			err:        &scanapp.PlanTaskError{Kind: scanapp.PlanTaskPackageError, Err: errors.New("open /srv/private/packages/subdomain: no such file")},
+			wantTarget: mcpErrors.ErrDependencyUnavailable, wantCat: mcpErrors.CategoryInternal,
+		},
+		{
+			name:       "unclassified failure keeps generic command failure",
+			err:        &scanapp.PlanTaskError{Kind: scanapp.PlanTaskProtocolError, Err: errors.New("plan validation failed")},
+			wantTarget: mcpErrors.ErrCommandFailed, wantCat: mcpErrors.CategoryInternal,
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			mapped := scanStartFailureError(test.err)
+			if !errors.Is(mapped, test.wantTarget) {
+				t.Fatalf("mapped error = %v, want %v", mapped, test.wantTarget)
+			}
+			failure := mcpErrors.From(mapped)
+			if failure.Category != test.wantCat || failure.Code != test.wantCode || failure.Field != test.wantField {
+				t.Fatalf("failure = %+v, want category=%q code=%q field=%q", failure, test.wantCat, test.wantCode, test.wantField)
+			}
+			if test.wantTarget == mcpErrors.ErrInvalidInput && failure.Reason == "" {
+				t.Fatalf("invalid-argument failure must carry a safe reason: %+v", failure)
+			}
+			for _, secret := range []string{"/srv/private", "internal detail"} {
+				if strings.Contains(failure.Reason+failure.Message+failure.Recovery, secret) {
+					t.Fatalf("failure leaked internal detail %q: %+v", secret, failure)
+				}
+			}
+		})
+	}
 }

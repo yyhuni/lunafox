@@ -3,6 +3,7 @@ package errors
 import (
 	"context"
 	"errors"
+	"strings"
 
 	catalogdomain "github.com/yyhuni/lunafox/server/internal/modules/catalog/domain"
 	identitydomain "github.com/yyhuni/lunafox/server/internal/modules/identity/domain"
@@ -22,6 +23,11 @@ var (
 	// ErrCommandFailed is an expected business-command failure whose cause must
 	// remain private while tools/call still receives recovery guidance.
 	ErrCommandFailed = errors.New("command could not be completed")
+	// ErrDependencyUnavailable marks a Server dependency (for example an
+	// installed Engine package) that is missing or incompatible. It is kept
+	// distinct from ErrCommandFailed so the caller does not retry a request
+	// that cannot succeed by changing configuration.
+	ErrDependencyUnavailable = errors.New("server dependency unavailable")
 	// ErrInternal is intentionally generic; callers must not expose wrapped
 	// database, SQL, stack, or filesystem details to an MCP client.
 	ErrInternal = errors.New("internal MCP failure")
@@ -40,11 +46,49 @@ const (
 )
 
 // ToolFailure is an expected domain failure safe for tools/call isError=true.
+// Code, Field, and Reason are optional, boundary-safe location facts: they are
+// never populated from wrapped causes, host paths, SQL, or file contents.
 type ToolFailure struct {
 	Category Category
 	Message  string
 	Recovery string
+	Code     string
+	Field    string
+	Reason   string
 }
+
+// InputViolationError is a caller-correctable request failure that can name one
+// exact field. The public message stays generic; Field and Reason carry the
+// safe location contract so a client can fix the request instead of treating
+// the failure as an engine outage.
+type InputViolationError struct {
+	Code   string
+	Field  string
+	Reason string
+}
+
+// NewInputViolation builds one boundary-safe field violation.
+func NewInputViolation(code, field, reason string) error {
+	return &InputViolationError{
+		Code:   strings.TrimSpace(code),
+		Field:  strings.TrimSpace(field),
+		Reason: strings.TrimSpace(reason),
+	}
+}
+
+func (err *InputViolationError) Error() string {
+	if err == nil {
+		return string(CategoryInvalidInput)
+	}
+	if err.Reason == "" {
+		return string(CategoryInvalidInput)
+	}
+	return string(CategoryInvalidInput) + ": " + err.Reason
+}
+
+// Is keeps errors.Is(err, ErrInvalidInput) true so adapters treat a violation
+// as an expected tool failure rather than a protocol error.
+func (err *InputViolationError) Is(target error) bool { return target == ErrInvalidInput }
 
 func (failure ToolFailure) Error() string { return string(failure.Category) + ": " + failure.Message }
 
@@ -52,6 +96,17 @@ func (failure ToolFailure) Error() string { return string(failure.Category) + ":
 func From(err error) ToolFailure {
 	if err == nil {
 		return ToolFailure{}
+	}
+	var violation *InputViolationError
+	if errors.As(err, &violation) && violation != nil {
+		return ToolFailure{
+			Category: CategoryInvalidInput,
+			Message:  "The request parameters are not supported.",
+			Recovery: "Correct the reported field and retry.",
+			Code:     violation.Code,
+			Field:    violation.Field,
+			Reason:   violation.Reason,
+		}
 	}
 	switch {
 	case errors.Is(err, ErrAlreadyExists):
@@ -66,6 +121,8 @@ func From(err error) ToolFailure {
 		return ToolFailure{Category: CategoryResultTooLarge, Message: "The result is too large to return.", Recovery: "Narrow the filter or reduce page_size and retry."}
 	case errors.Is(err, ErrCommandFailed):
 		return ToolFailure{Category: CategoryInternal, Message: "The requested operation could not be completed.", Recovery: "Retry later or verify the referenced resource."}
+	case errors.Is(err, ErrDependencyUnavailable):
+		return ToolFailure{Category: CategoryInternal, Message: "A required Server dependency is unavailable.", Recovery: "Retry later or ask an operator to verify the installed Engine package."}
 	default:
 		return ToolFailure{Category: CategoryInternal, Message: "The query could not be completed.", Recovery: "Retry later or narrow the request."}
 	}
@@ -78,6 +135,7 @@ func IsExpected(err error) bool {
 		return false
 	}
 	return errors.Is(err, ErrInvalidInput) ||
+		errors.Is(err, ErrDependencyUnavailable) ||
 		errors.Is(err, ErrAlreadyExists) ||
 		errors.Is(err, ErrNotFound) ||
 		errors.Is(err, ErrDeadlineExceeded) ||

@@ -46,7 +46,7 @@ func (adapter *scanOperationAdapter) Start(ctx context.Context, input tools.Star
 		TargetID: targetID, ScanWorkflow: resourcenames.ScanWorkflow(workflow), Configuration: input.Configuration, AgentID: agentID, RequestID: input.RequestID,
 	})
 	if err != nil {
-		return tools.StartScanOutput{}, mapMCPScanOperationError(err)
+		return tools.StartScanOutput{}, scanStartFailureError(err)
 	}
 	return tools.StartScanOutput{Operation: result.Operation, Scan: result.Scan}, nil
 }
@@ -152,6 +152,28 @@ func canonicalOperationStatus(value string) (string, error) {
 		return "CANCELLED", nil
 	}
 	return "", fmt.Errorf("unsupported Scan operation status")
+}
+
+// scanStartFailureError maps one start_scan failure onto the MCP categories.
+// Scan create validation runs through the same application service for HTTP and
+// MCP, so the shared classification is the only source of truth here: deriving
+// categories again in this adapter is what previously turned caller-correctable
+// configuration errors into a generic INTERNAL.
+func scanStartFailureError(err error) error {
+	failure, ok := scanapp.ClassifyScanCreateFailure(err)
+	if !ok {
+		return mapMCPScanOperationError(err)
+	}
+	switch failure.Class {
+	case scanapp.ScanCreateFailureInvalidArgument, scanapp.ScanCreateFailureResourceUnavailable:
+		return mcpErrors.NewInputViolation(failure.Code, failure.Field, failure.Reason)
+	case scanapp.ScanCreateFailureDependencyUnavailable:
+		return mcpErrors.ErrDependencyUnavailable
+	default:
+		// Transient resource-validation unavailability and Server-internal
+		// assembly keep the existing generic command-failure projection.
+		return mapMCPScanOperationError(err)
+	}
 }
 
 func mapMCPScanOperationError(err error) error {

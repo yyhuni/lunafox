@@ -66,6 +66,24 @@ Profile data is an editing starting point, never an implicit fallback; omitted
 Steps, unknown fields, implicit booleans, secrets, plans, commands, and package
 identity fail fast.
 
+Two properties of that draft are not submittable as-is:
+
+- Every Step carries a complete `engineConfig` draft, including a Step whose
+  `enabled` is `false`. A canonical request must send a disabled Step as
+  exactly `{"enabled": false}`; the draft exists so a client can re-enable the
+  Step, not so it can be persisted.
+- A `resource.kind` parameter carries the Engine Definition's preferred
+  candidate name (for example `resolvers.txt`). Canonical resource identity is
+  the `wordlists/{id}` returned by `list_wordlists`/`get_wordlist`; resolve the
+  candidate before submitting. A Profile never claims the candidate exists.
+
+`start_scan` failures use one public classification: caller-correctable
+Step/section/parameter/resource-shape problems are `INVALID_ARGUMENT` and name
+the canonical field such as
+`configuration.steps["subdomain_discovery"].engineConfig.resolve.resolvers`;
+a missing or unreadable installed Engine package is reported as an unavailable
+Server dependency; only genuine Server inconsistencies stay `INTERNAL`.
+
 `start_scan` creates one immediate Scan and a durable `operations/{uuid}` in the
 same transaction. `get_operation` projects the Scan lifecycle and is intended
 for ordinary cross-request polling. The optional business `request_id` replays

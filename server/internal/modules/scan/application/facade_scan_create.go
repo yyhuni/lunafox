@@ -39,7 +39,7 @@ func (service *ScanFacade) CreateQuick(ctx context.Context, req *CreateQuickRequ
 			return nil, err
 		}
 		if isPlanTaskConfigError(err) {
-			return nil, fmt.Errorf("%w: %v", ErrScanEngineConfigInvalid, err)
+			return nil, fmt.Errorf("%w: %w", ErrScanEngineConfigInvalid, err)
 		}
 		if dberrors.IsRecordNotFound(err) || errors.Is(err, ErrCreateTargetNotFound) {
 			return nil, ErrTargetNotFound
@@ -48,7 +48,7 @@ func (service *ScanFacade) CreateQuick(ctx context.Context, req *CreateQuickRequ
 			return nil, ErrNoTargetsForScan
 		}
 		if errors.Is(err, ErrCreateInvalidConfig) {
-			return nil, fmt.Errorf("%w: %v", ErrScanEngineConfigInvalid, err)
+			return nil, fmt.Errorf("%w: %w", ErrScanEngineConfigInvalid, err)
 		}
 		if errors.Is(err, ErrCreateTargetLookupNotReady) {
 			return nil, ErrScanInvalidConfig
@@ -113,13 +113,13 @@ func (service *ScanFacade) CreateBatch(ctx context.Context, req *CreateBatchRequ
 			return out, err
 		}
 		if isPlanTaskConfigError(err) {
-			return out, fmt.Errorf("%w: %v", ErrScanEngineConfigInvalid, err)
+			return out, fmt.Errorf("%w: %w", ErrScanEngineConfigInvalid, err)
 		}
 		if errors.Is(err, ErrNoTargetsForScan) {
 			return out, ErrNoTargetsForScan
 		}
 		if errors.Is(err, ErrCreateInvalidConfig) {
-			return out, fmt.Errorf("%w: %v", ErrScanEngineConfigInvalid, err)
+			return out, fmt.Errorf("%w: %w", ErrScanEngineConfigInvalid, err)
 		}
 		if errors.Is(err, ErrCreateTargetLookupNotReady) {
 			return out, ErrScanInvalidConfig

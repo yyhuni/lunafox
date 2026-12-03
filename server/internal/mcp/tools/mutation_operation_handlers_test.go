@@ -2,8 +2,13 @@ package tools
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
+
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+
+	mcpErrors "github.com/yyhuni/lunafox/server/internal/mcp/errors"
 )
 
 type testVulnerabilityAction struct {
@@ -144,5 +149,59 @@ func TestMutationAnnotationsMatchTheApprovedToolHints(t *testing.T) {
 		if got.ReadOnlyHint != annotation.readOnly || got.DestructiveHint == nil || *got.DestructiveHint != annotation.destructive || got.IdempotentHint != annotation.idempotent {
 			t.Fatalf("%s annotations = %+v", annotation.name, got)
 		}
+	}
+}
+
+func TestStartScanProjectsFieldLevelViolationIntoStructuredError(t *testing.T) {
+	field := `configuration.steps["subdomain_discovery"].engineConfig.resolve.resolvers`
+	starter := &testScanStarter{err: mcpErrors.NewInputViolation("ENGINE_CONFIG_INVALID", field, "resolve.resolvers: resource name must be canonical")}
+	registry := NewRegistry(Dependencies{ScanStarter: starter})
+
+	result, err := registry.startScan(context.Background(), toolRequest(`{
+		"target":"targets/1",
+		"scan_workflow":"scanWorkflows/default",
+		"configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{}}}}
+	}`))
+	if err != nil || result == nil || !result.IsError {
+		t.Fatalf("start_scan failure = %#v, %v", result, err)
+	}
+	structured, ok := result.StructuredContent.(map[string]any)
+	if !ok {
+		t.Fatalf("structured content = %#v", result.StructuredContent)
+	}
+	payload, ok := structured["error"].(map[string]string)
+	if !ok {
+		t.Fatalf("error payload = %#v", structured["error"])
+	}
+	if payload["category"] != string(mcpErrors.CategoryInvalidInput) || payload["code"] != "ENGINE_CONFIG_INVALID" {
+		t.Fatalf("error payload = %#v", payload)
+	}
+	if payload["field"] != field || payload["reason"] == "" {
+		t.Fatalf("error payload lost field facts: %#v", payload)
+	}
+	text := result.Content[0].(*mcp.TextContent).Text
+	if !strings.Contains(text, "Field: "+field) || !strings.Contains(text, "INVALID_ARGUMENT") {
+		t.Fatalf("error text = %q", text)
+	}
+}
+
+func TestToolFailureWithoutFieldKeepsLegacyPayloadShape(t *testing.T) {
+	starter := &testScanStarter{err: mcpErrors.ErrCommandFailed}
+	registry := NewRegistry(Dependencies{ScanStarter: starter})
+
+	result, err := registry.startScan(context.Background(), toolRequest(`{
+		"target":"targets/1",
+		"scan_workflow":"scanWorkflows/default",
+		"configuration":{"steps":{"subdomain_discovery":{"enabled":true,"engineConfig":{}}}}
+	}`))
+	if err != nil || result == nil || !result.IsError {
+		t.Fatalf("start_scan failure = %#v, %v", result, err)
+	}
+	payload, ok := result.StructuredContent.(map[string]any)["error"].(map[string]string)
+	if !ok {
+		t.Fatalf("error payload = %#v", result.StructuredContent)
+	}
+	if len(payload) != 3 || payload["code"] != "" || payload["field"] != "" || payload["reason"] != "" {
+		t.Fatalf("legacy payload shape changed: %#v", payload)
 	}
 }

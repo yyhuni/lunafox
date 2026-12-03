@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "exporterVersion": "public-exporter/v1",
-  "sourceRevisionDigest": "sha256:3cc6ef62235c78584c0be4555322d684e58f2e4ca337505210e208ac32d5685d",
-  "releaseTag": "v0.0.1-alpha.241",
+  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
+  "releaseTag": "v0.0.1-alpha.242",
   "generatedReadOnly": true,
   "excludedPaths": [
     ".env",
@@ -57,7 +57,7 @@
       "type": "file",
       "mode": "0644",
       "size": 431,
-      "sha256": "10c36e674fa6436e6c9a3c51e9ee55c98c2d08b61ab2b7e094aeeda0fa597972"
+      "sha256": "dc3ada18026af64b513c5b87a703cb3d64578c5e361a4332005d054b68df9b1f"
     },
     {
       "path": "README.en.md",
@@ -78,7 +78,7 @@
       "type": "file",
       "mode": "0644",
       "size": 3012,
-      "sha256": "509141b371b3aefdaf69a71fa3b7a9f6ac84a00ce9300a998cc00880d496285d"
+      "sha256": "01999f0af36a0afe7bb5b646853c84eca14ae77bd11f0b42781cb0d4c6c66552"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/agent-bundle.sha256",
@@ -92,7 +92,7 @@
       "type": "file",
       "mode": "0644",
       "size": 9181,
-      "sha256": "54ce8bfb6c833b8c1d78af845523f9edb44842af4f3afa4379902347671bfa9a"
+      "sha256": "89d3e15bf18001e43cdce2bdd07b93997f75dfaed295eb2ea1c8714d90292133"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/lunafox-agent-linux-amd64",
@@ -18253,6 +18253,13 @@
       "sha256": "e9f4fef3d15eeb1162c1293ea77d1b269b818bd44ce23b4554d6723fccfd80ad"
     },
     {
+      "path": "release-notes/v0.0.1-alpha.242.md",
+      "type": "file",
+      "mode": "0644",
+      "size": 840,
+      "sha256": "38dba77be2aca329a0b85ae6a4459cce83d0271a754bebbf813fbf0a01381654"
+    },
+    {
       "path": "resources/alloy/config.alloy",
       "type": "file",
       "mode": "0644",
@@ -20622,8 +20629,8 @@
       "path": "server/internal/dto/http_error.go",
       "type": "file",
       "mode": "0644",
-      "size": 8022,
-      "sha256": "10059fd432da166a0b03daad41ff6b37d00b5f30d45edf5e01eee3c34f096d8a"
+      "size": 8646,
+      "sha256": "17a2aee484adb87cbc4d54d3d3524d8cb43d24a6c85a212f5585bb1b36ae96cc"
     },
     {
       "path": "server/internal/dto/http_error_test.go",
@@ -21420,8 +21427,8 @@
       "path": "server/internal/mcp/README.md",
       "type": "file",
       "mode": "0644",
-      "size": 6910,
-      "sha256": "6588dd3b01be8bb017ed1f85cc1cb2f99249b3a0971602faff9c01aa844cd210"
+      "size": 7948,
+      "sha256": "614863d1c4c66a2597302b6384805fcc9322a9a2f4d449b26aed010bcc83b07b"
     },
     {
       "path": "server/internal/mcp/adapters/asset_reader.go",
@@ -21483,15 +21490,15 @@
       "path": "server/internal/mcp/adapters/scan_operation.go",
       "type": "file",
       "mode": "0644",
-      "size": 6181,
-      "sha256": "941b060dc78dfd8a9ceb6a596a3b9f45ce2faa5aa194d95be1ec5f0040086675"
+      "size": 7191,
+      "sha256": "b502e2bdf6267da96d4783f47f01de311e571aa0bb8df0f9c23e0a6bd2d485fc"
     },
     {
       "path": "server/internal/mcp/adapters/scan_operation_test.go",
       "type": "file",
       "mode": "0644",
-      "size": 1771,
-      "sha256": "0e0c27b05bf58498998d5a9f92bd204d3f526ad9ced2b574ed642bf1deab9fdb"
+      "size": 4796,
+      "sha256": "f69d11d4528edaaa1acac0b5ed5fa9ebb9c919512b7274260738b14712ae4f04"
     },
     {
       "path": "server/internal/mcp/adapters/scan_reader.go",
@@ -21588,8 +21595,8 @@
       "path": "server/internal/mcp/errors/errors.go",
       "type": "file",
       "mode": "0644",
-      "size": 4650,
-      "sha256": "7098a1eef94a648a4b431542d95ce569cab1348dc4c614b8bd303b343fd3ab5d"
+      "size": 6931,
+      "sha256": "5e13a887f4e6dc39d11a477f4bbb006fbf6eda96d3b1822d540b0e62a8fc2cfe"
     },
     {
       "path": "server/internal/mcp/errors/errors_test.go",
@@ -21686,8 +21693,8 @@
       "path": "server/internal/mcp/tools/mutation_operation_handlers_test.go",
       "type": "file",
       "mode": "0644",
-      "size": 6395,
-      "sha256": "a5cdf7cf3dd211702b04099f6236499ba236d5c76951f645196bf0eb8685349e"
+      "size": 8838,
+      "sha256": "196e414985107e877c276598b0793c5c71510cd42e477c6ad6bbfeafc67c942b"
     },
     {
       "path": "server/internal/mcp/tools/ports.go",
@@ -21707,8 +21714,8 @@
       "path": "server/internal/mcp/tools/registry.go",
       "type": "file",
       "mode": "0644",
-      "size": 16271,
-      "sha256": "0d4ed85098c8843354984d36413352c73d1c49c14d2f53e99f8423faaa787b26"
+      "size": 16793,
+      "sha256": "aefb531e5f7a7b25395e32b6972242bc9dc2675426bce929dc3291802a5f6537"
     },
     {
       "path": "server/internal/mcp/tools/registry_test.go",
@@ -25599,8 +25606,8 @@
       "path": "server/internal/modules/httpdto/http.go",
       "type": "file",
       "mode": "0644",
-      "size": 2538,
-      "sha256": "c88be2e55841a6239082c2210cdebe60cc563f5e0380459e398f1ab2ed06bfe8"
+      "size": 2665,
+      "sha256": "f08b2d9b025e1c400e1d5e0145dcff03730318cca2e4e76f2720187484bf9fae"
     },
     {
       "path": "server/internal/modules/httpdto/http_test.go",
@@ -27132,8 +27139,8 @@
       "path": "server/internal/modules/scan/application/config_resource_validation.go",
       "type": "file",
       "mode": "0644",
-      "size": 9766,
-      "sha256": "2b5ade4ae4de73eca17766e92195f99c7cc5d4b67eff039bb877ef9510bbd859"
+      "size": 10007,
+      "sha256": "64517027f6555077e513562a11de3df741daf21d8206912374fb555624ef0132"
     },
     {
       "path": "server/internal/modules/scan/application/config_resource_validation_test.go",
@@ -27203,7 +27210,7 @@
       "type": "file",
       "mode": "0644",
       "size": 6112,
-      "sha256": "20b88c7b2e5dab58138e0ff62cf851011bb8dac2e7a8f8643beb2851712fed07"
+      "sha256": "d76f02991bca1d35d83a5f7f2c435634e2be1c62116b5d78ad3b750a92cab804"
     },
     {
       "path": "server/internal/modules/scan/application/facade_scan_create_test.go",
@@ -27279,8 +27286,8 @@
       "path": "server/internal/modules/scan/application/plan_task.go",
       "type": "file",
       "mode": "0644",
-      "size": 22469,
-      "sha256": "77bf9568df0994f40a57f0f9dc32f803038fa49ec0424eefb91fef924c7c0b18"
+      "size": 23848,
+      "sha256": "1ee031604f8fbb9b4ae77d3935e89aa6356b49d24f9bf296f322ea889b90e35b"
     },
     {
       "path": "server/internal/modules/scan/application/plan_task_test.go",
@@ -27400,6 +27407,20 @@
       "mode": "0644",
       "size": 43251,
       "sha256": "d2a74e320d97ee50d62ae4119f6b1523ea3310255af28c53b513ec7a5aa589ff"
+    },
+    {
+      "path": "server/internal/modules/scan/application/scan_create_failure.go",
+      "type": "file",
+      "mode": "0644",
+      "size": 6017,
+      "sha256": "365d6687dc9cbe918ff6734cf434c97064d0955bf943848d0e8359a7ecfd07fa"
+    },
+    {
+      "path": "server/internal/modules/scan/application/scan_create_failure_test.go",
+      "type": "file",
+      "mode": "0644",
+      "size": 4420,
+      "sha256": "6fa22bc4dc0c504bbf149c7bd28cc955b1002cba855643f362ec275a22735746"
     },
     {
       "path": "server/internal/modules/scan/application/scan_create_inputs.go",
@@ -27895,15 +27916,22 @@
       "path": "server/internal/modules/scan/handler/scan_command.go",
       "type": "file",
       "mode": "0644",
-      "size": 8598,
-      "sha256": "2ef2295ac0257ab67686201f14f6dacbbf78438d9b194afe48970a378382166d"
+      "size": 8702,
+      "sha256": "80b3ee692a4313204eca5acc3640b1db8e49de8c16a75dd0bea452afd2d89dd3"
     },
     {
       "path": "server/internal/modules/scan/handler/scan_command_test.go",
       "type": "file",
       "mode": "0644",
-      "size": 32927,
-      "sha256": "3462c6cb25c67cc10677bd3f355a0c05c0efce3791abe925a9c929ec040ad375"
+      "size": 39251,
+      "sha256": "e589ebfbae633a5b8cad9ea9dd0293182030edbff6df6780d7a3f38434b8d929"
+    },
+    {
+      "path": "server/internal/modules/scan/handler/scan_create_error_writer.go",
+      "type": "file",
+      "mode": "0644",
+      "size": 1676,
+      "sha256": "00bcda960841f290553edfc6d3b6b6039b92ed06c44e05696b3ce633e05d5889"
     },
     {
       "path": "server/internal/modules/scan/handler/scan_http_mapper.go",

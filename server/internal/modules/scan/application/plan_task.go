@@ -120,7 +120,15 @@ const (
 // copied into task failure persistence or Agent terminal payloads.
 type PlanTaskError struct {
 	Kind PlanTaskErrorKind
-	Err  error
+	// Field is the canonical configuration path of a caller-correctable
+	// configuration or resource-selection failure. It stays empty when the
+	// failure is Server assembly or dependency state rather than caller input.
+	Field string
+	// PublicMessage is the boundary-safe diagnostic for Field. It must never
+	// carry host paths, SQL, file contents, or other Server-internal detail;
+	// only the classifier that feeds MCP/HTTP diagnostics reads it.
+	PublicMessage string
+	Err           error
 }
 
 func (e *PlanTaskError) Error() string {
@@ -138,8 +146,8 @@ func (e *PlanTaskError) Unwrap() error { return e.Err }
 // PlanTaskCompiler is the one Server-owned deep planning interface. It does
 // not persist, claim, read upstream evidence, or consume Agent capabilities.
 type PlanTaskCompiler struct {
-	packages               PlanTaskPackageReader
-	resources              ConfigResourceResolver
+	packages  PlanTaskPackageReader
+	resources ConfigResourceResolver
 }
 
 // EncodeResolvedExecutionPlan validates and deterministically encodes the
@@ -195,7 +203,7 @@ func (compiler *PlanTaskCompiler) PlanTask(request PlanTaskRequest) (PlanTaskOut
 	// returned so malformed user input cannot be hidden behind skipped.
 	finalConfig, err := engineexecution.ValidateCompleteConfig(request.TaskConfig, definition.Execution)
 	if err != nil {
-		return nil, planTaskError(PlanTaskConfigError, err)
+		return nil, planTaskConfigError(configStepFieldPath(request.StepID), err.Error(), err)
 	}
 
 	if !containsCanonical(definition.Execution.SupportedTargetTypes, request.Target.Type) {
@@ -298,11 +306,19 @@ func (compiler *PlanTaskCompiler) projectConfig(
 	for _, section := range sections {
 		sectionValue, ok := finalConfig[section.ID].(map[string]any)
 		if !ok {
-			return nil, nil, planTaskError(PlanTaskConfigError, fmt.Errorf("final config section %q is missing", section.ID))
+			return nil, nil, planTaskConfigError(
+				configStepFieldPath(stepID)+"."+section.ID,
+				fmt.Sprintf("%s is required", section.ID),
+				fmt.Errorf("final config section %q is missing", section.ID),
+			)
 		}
 		enabled, ok := sectionValue["enabled"].(bool)
 		if !ok {
-			return nil, nil, planTaskError(PlanTaskConfigError, fmt.Errorf("final config section %q enabled is invalid", section.ID))
+			return nil, nil, planTaskConfigError(
+				configStepFieldPath(stepID)+"."+section.ID+".enabled",
+				fmt.Sprintf("%s.enabled must be boolean", section.ID),
+				fmt.Errorf("final config section %q enabled is invalid", section.ID),
+			)
 		}
 		if !enabled {
 			result = append(result, &agentexecutionv1.EngineConfigSection{SectionId: section.ID, Enabled: false})
@@ -316,11 +332,13 @@ func (compiler *PlanTaskCompiler) projectConfig(
 			if param.Resource != nil {
 				field := configResourceFieldPath(stepID, section.ID, param.Key)
 				if !present {
-					return nil, nil, planTaskError(PlanTaskConfigError, &ConfigResourceInputError{Field: field, ResourceKind: param.Resource.Kind, Err: fmt.Errorf("resource selection is missing")})
+					inputErr := &ConfigResourceInputError{Field: field, ResourceKind: param.Resource.Kind, Err: fmt.Errorf("resource selection is missing")}
+					return nil, nil, planTaskConfigError(field, inputErr.Error(), inputErr)
 				}
 				name, ok := value.(string)
 				if !ok || strings.TrimSpace(name) == "" {
-					return nil, nil, planTaskError(PlanTaskConfigError, &ConfigResourceInputError{Field: field, ResourceKind: param.Resource.Kind, Err: fmt.Errorf("resource selection must be a non-empty string")})
+					inputErr := &ConfigResourceInputError{Field: field, ResourceKind: param.Resource.Kind, Err: fmt.Errorf("resource selection must be a non-empty string")}
+					return nil, nil, planTaskConfigError(field, inputErr.Error(), inputErr)
 				}
 				if compiler.resources == nil {
 					return nil, nil, planTaskError(PlanTaskResourceError, NewConfigResourceInternalError(field, param.Resource.Kind, name, fmt.Errorf("config resource resolver is not configured")))
@@ -330,7 +348,9 @@ func (compiler *PlanTaskCompiler) projectConfig(
 				})
 				if err != nil {
 					if IsConfigResourceInputError(err) {
-						return nil, nil, planTaskError(PlanTaskConfigError, err)
+						var inputErr *ConfigResourceInputError
+						errors.As(err, &inputErr)
+						return nil, nil, planTaskConfigError(field, inputErr.Error(), inputErr)
 					}
 					var validationErr *ConfigResourceValidationError
 					if !errors.As(err, &validationErr) {
@@ -350,7 +370,11 @@ func (compiler *PlanTaskCompiler) projectConfig(
 			}
 			scalar, err := scalarValue(value, param.Type)
 			if err != nil {
-				return nil, nil, planTaskError(PlanTaskConfigError, fmt.Errorf("config %s.%s: %w", section.ID, param.Key, err))
+				return nil, nil, planTaskConfigError(
+					configParamFieldPath(stepID, section.ID, param.Key),
+					fmt.Sprintf("%s.%s: %v", section.ID, param.Key, err),
+					err,
+				)
 			}
 			params = append(params, &agentexecutionv1.EngineConfigParam{Key: param.Key, Value: scalar})
 		}
@@ -576,6 +600,16 @@ func validatePlainWordlistBasename(value string) error {
 		return fmt.Errorf("wordlist basename must be a canonical plain filename")
 	}
 	return nil
+}
+
+// planTaskConfigError marks a caller-correctable configuration failure that can
+// be reported with an exact field path. Callers must pass only boundary-safe
+// publicMessage text; the underlying error stays Server-local.
+func planTaskConfigError(field, publicMessage string, err error) error {
+	if err == nil {
+		err = fmt.Errorf("%s", publicMessage)
+	}
+	return &PlanTaskError{Kind: PlanTaskConfigError, Field: field, PublicMessage: publicMessage, Err: err}
 }
 
 func planTaskError(kind PlanTaskErrorKind, err error) error {

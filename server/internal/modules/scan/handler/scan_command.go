@@ -209,6 +209,9 @@ func (h *ScanHandler) CreateQuick(c *gin.Context) {
 			httpdto.ErrorWithContract(c, http.StatusBadRequest, taskExecutionErr.Code, taskExecutionErr.Stage, taskExecutionErr.Field, taskExecutionErr.Message)
 			return
 		}
+		if writeScanCreateFailure(c, err) {
+			return
+		}
 		if errors.Is(err, service.ErrNoTargetsForScan) {
 			httpdto.BadRequest(c, err.Error())
 			return
@@ -270,6 +273,9 @@ func (h *ScanHandler) BatchCreate(c *gin.Context) {
 		}
 		if taskExecutionErr, ok := service.AsTaskExecutionError(err); ok {
 			httpdto.ErrorWithContract(c, http.StatusBadRequest, taskExecutionErr.Code, taskExecutionErr.Stage, taskExecutionErr.Field, taskExecutionErr.Message)
+			return
+		}
+		if writeScanCreateFailure(c, err) {
 			return
 		}
 		if errors.Is(err, service.ErrNoTargetsForScan) {
