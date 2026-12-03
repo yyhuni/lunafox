@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "lunafox.runtime-composition",
-  "releaseTag": "v0.0.1-alpha.241",
-  "sourceRevisionDigest": "sha256:3cc6ef62235c78584c0be4555322d684e58f2e4ca337505210e208ac32d5685d",
-  "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+  "releaseTag": "v0.0.1-alpha.242",
+  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
+  "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de",
   "components": [
     {
       "id": "engine.lunafox.directory_scan.package",
@@ -1267,10 +1267,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-directory-scan@sha256:c008ddc3050d007b7dcc967c726122988fbc02904a18e60f281ee1f653bc4dcd",
         "digest": "sha256:c008ddc3050d007b7dcc967c726122988fbc02904a18e60f281ee1f653bc4dcd"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-directory_scan.json",
@@ -2544,10 +2545,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-directory_scan.json",
@@ -3692,10 +3694,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-fingerprint-detection@sha256:6db24f42660b9bdcc6e7783c27de7bdef18bce0fde3b27b6b05ae47950622ecc",
         "digest": "sha256:6db24f42660b9bdcc6e7783c27de7bdef18bce0fde3b27b6b05ae47950622ecc"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-fingerprint_detection.json",
@@ -4843,10 +4846,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-fingerprint_detection.json",
@@ -6033,10 +6037,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-nuclei-vulnerability@sha256:cc85192a3694ea211c55a6b65eda91b0275eca23768bf13fd94d63461ac357ee",
         "digest": "sha256:cc85192a3694ea211c55a6b65eda91b0275eca23768bf13fd94d63461ac357ee"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-nuclei_vulnerability.json",
@@ -7226,10 +7231,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-nuclei_vulnerability.json",
@@ -8446,10 +8452,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-port-scan@sha256:415c6f0b0911cb61797506c0e196c1c4d9223e8adde637af8efdd444ec862f85",
         "digest": "sha256:415c6f0b0911cb61797506c0e196c1c4d9223e8adde637af8efdd444ec862f85"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-port_scan.json",
@@ -9669,10 +9676,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-port_scan.json",
@@ -10847,10 +10855,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-screenshot@sha256:be4988abe73dc3030e8cb0893b3fec6e5ad49b18ca87394420d3b0483fd2cbc1",
         "digest": "sha256:be4988abe73dc3030e8cb0893b3fec6e5ad49b18ca87394420d3b0483fd2cbc1"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-screenshot.json",
@@ -12028,10 +12037,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-screenshot.json",
@@ -13308,10 +13318,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-subdomain-discovery@sha256:e5da17b8c51dcc2de3ddf2dc46d04528eea945a765fefafaef477a94bd805765",
         "digest": "sha256:e5da17b8c51dcc2de3ddf2dc46d04528eea945a765fefafaef477a94bd805765"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-subdomain_discovery.json",
@@ -14591,10 +14602,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-subdomain_discovery.json",
@@ -15806,10 +15818,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-url-collection@sha256:6e6d4fb1321474d71431f05ab3af29bb8141f7683837b9eaf124af7f34880832",
         "digest": "sha256:6e6d4fb1321474d71431f05ab3af29bb8141f7683837b9eaf124af7f34880832"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-url_collection.json",
@@ -17024,10 +17037,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-url_collection.json",
@@ -18226,10 +18240,11 @@
         "ref": "docker.io/yyhuni/lunafox-engine-runtime-website-discovery@sha256:15e12d00f08a3038f484927e9ff60b40dba8676fe1615485f4ae463fa36b88a5",
         "digest": "sha256:15e12d00f08a3038f484927e9ff60b40dba8676fe1615485f4ae463fa36b88a5"
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-website_discovery.json",
@@ -19431,10 +19446,11 @@
           "linux/arm64"
         ]
       },
-      "disposition": "built",
+      "disposition": "reused",
       "sourceRelease": {
         "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-website_discovery.json",
@@ -19545,7 +19561,7 @@
       "sourceRelease": {
         "tag": "v0.0.1-alpha.236",
         "publicMergeCommit": "315b7c7fd485db091e9b4545fe309aab199e4228",
-        "compositionDigest": "sha256:f8b2e67d3e5ab9e3f96c3fa3dd2802b26493f9e426bc0d9c6e8dba9980271e65"
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "runtime-evidence/agent.json",
@@ -19561,7 +19577,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:2c26ebdb82bc4b62e693584cb10f738197197f08feac29f6b39fdda6acbc5241",
+        "digest": "sha256:1f1bf881a05206403fb51700441ee29e72c49ed4d41658b5221fe4a8046d73a0",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -22067,10 +22083,10 @@
               "size": 3192
             },
             {
-              "digest": "sha256:10059fd432da166a0b03daad41ff6b37d00b5f30d45edf5e01eee3c34f096d8a",
+              "digest": "sha256:17a2aee484adb87cbc4d54d3d3524d8cb43d24a6c85a212f5585bb1b36ae96cc",
               "mode": 420,
               "path": "server/internal/dto/http_error.go",
-              "size": 8022
+              "size": 8646
             },
             {
               "digest": "sha256:15e17382d6f2d11e4f86292f8c88f74bd8964eb92a5591d62ed2b5e46d3461ca",
@@ -22793,16 +22809,16 @@
               "size": 4481
             },
             {
-              "digest": "sha256:0e0c27b05bf58498998d5a9f92bd204d3f526ad9ced2b574ed642bf1deab9fdb",
+              "digest": "sha256:f69d11d4528edaaa1acac0b5ed5fa9ebb9c919512b7274260738b14712ae4f04",
               "mode": 420,
               "path": "server/internal/mcp/adapters/scan_operation_test.go",
-              "size": 1771
+              "size": 4796
             },
             {
-              "digest": "sha256:941b060dc78dfd8a9ceb6a596a3b9f45ce2faa5aa194d95be1ec5f0040086675",
+              "digest": "sha256:b502e2bdf6267da96d4783f47f01de311e571aa0bb8df0f9c23e0a6bd2d485fc",
               "mode": 420,
               "path": "server/internal/mcp/adapters/scan_operation.go",
-              "size": 6181
+              "size": 7191
             },
             {
               "digest": "sha256:cee50340314c84cf5913ca822875233c9ba62ded87d067204aa8024250b71f11",
@@ -22889,10 +22905,10 @@
               "size": 1424
             },
             {
-              "digest": "sha256:7098a1eef94a648a4b431542d95ce569cab1348dc4c614b8bd303b343fd3ab5d",
+              "digest": "sha256:5e13a887f4e6dc39d11a477f4bbb006fbf6eda96d3b1822d540b0e62a8fc2cfe",
               "mode": 420,
               "path": "server/internal/mcp/errors/errors.go",
-              "size": 4650
+              "size": 6931
             },
             {
               "digest": "sha256:17a9cd486fc465093c2058b373d05265d032ef7d473d3f8fe76da90f637222f4",
@@ -22919,10 +22935,10 @@
               "size": 819
             },
             {
-              "digest": "sha256:6588dd3b01be8bb017ed1f85cc1cb2f99249b3a0971602faff9c01aa844cd210",
+              "digest": "sha256:614863d1c4c66a2597302b6384805fcc9322a9a2f4d449b26aed010bcc83b07b",
               "mode": 420,
               "path": "server/internal/mcp/README.md",
-              "size": 6910
+              "size": 7948
             },
             {
               "digest": "sha256:f6b4cf7b7ad8ec1c000986dc63b3e4d79a3412abc108bd784e28875cd9486d2e",
@@ -22973,10 +22989,10 @@
               "size": 12901
             },
             {
-              "digest": "sha256:a5cdf7cf3dd211702b04099f6236499ba236d5c76951f645196bf0eb8685349e",
+              "digest": "sha256:196e414985107e877c276598b0793c5c71510cd42e477c6ad6bbfeafc67c942b",
               "mode": 420,
               "path": "server/internal/mcp/tools/mutation_operation_handlers_test.go",
-              "size": 6395
+              "size": 8838
             },
             {
               "digest": "sha256:72b62a7d88103927d6a044d90fc0b3e74f72d7de58a85cad4e0455c5b5bcdf42",
@@ -22997,10 +23013,10 @@
               "size": 19204
             },
             {
-              "digest": "sha256:0d4ed85098c8843354984d36413352c73d1c49c14d2f53e99f8423faaa787b26",
+              "digest": "sha256:aefb531e5f7a7b25395e32b6972242bc9dc2675426bce929dc3291802a5f6537",
               "mode": 420,
               "path": "server/internal/mcp/tools/registry.go",
-              "size": 16271
+              "size": 16793
             },
             {
               "digest": "sha256:f6b12f9c887e766be7db8bb1ac90f18fc9e2e6710b460ce73eebeda6c34b79ff",
@@ -26327,10 +26343,10 @@
               "size": 3799
             },
             {
-              "digest": "sha256:c88be2e55841a6239082c2210cdebe60cc563f5e0380459e398f1ab2ed06bfe8",
+              "digest": "sha256:f08b2d9b025e1c400e1d5e0145dcff03730318cca2e4e76f2720187484bf9fae",
               "mode": 420,
               "path": "server/internal/modules/httpdto/http.go",
-              "size": 2538
+              "size": 2665
             },
             {
               "digest": "sha256:de17815eaca872d5a7321a7903d5945edc8cb3d54c7468588b5f4e073bdf584e",
@@ -27641,10 +27657,10 @@
               "size": 10063
             },
             {
-              "digest": "sha256:2b5ade4ae4de73eca17766e92195f99c7cc5d4b67eff039bb877ef9510bbd859",
+              "digest": "sha256:64517027f6555077e513562a11de3df741daf21d8206912374fb555624ef0132",
               "mode": 420,
               "path": "server/internal/modules/scan/application/config_resource_validation.go",
-              "size": 9766
+              "size": 10007
             },
             {
               "digest": "sha256:b3839167bed271d12e465171f728dd0ca1d7db88653fe3d9ba8dc97cbfe7cbe9",
@@ -27695,7 +27711,7 @@
               "size": 4025
             },
             {
-              "digest": "sha256:20b88c7b2e5dab58138e0ff62cf851011bb8dac2e7a8f8643beb2851712fed07",
+              "digest": "sha256:d76f02991bca1d35d83a5f7f2c435634e2be1c62116b5d78ad3b750a92cab804",
               "mode": 420,
               "path": "server/internal/modules/scan/application/facade_scan_create.go",
               "size": 6112
@@ -27767,10 +27783,10 @@
               "size": 27322
             },
             {
-              "digest": "sha256:77bf9568df0994f40a57f0f9dc32f803038fa49ec0424eefb91fef924c7c0b18",
+              "digest": "sha256:1ee031604f8fbb9b4ae77d3935e89aa6356b49d24f9bf296f322ea889b90e35b",
               "mode": 420,
               "path": "server/internal/modules/scan/application/plan_task.go",
-              "size": 22469
+              "size": 23848
             },
             {
               "digest": "sha256:e16734b263ecce4d0277952b1f1e478a770e38b95718cbe9b3e75f6efbd9aaaa",
@@ -27873,6 +27889,18 @@
               "mode": 420,
               "path": "server/internal/modules/scan/application/scan_create_execute.go",
               "size": 12473
+            },
+            {
+              "digest": "sha256:6fa22bc4dc0c504bbf149c7bd28cc955b1002cba855643f362ec275a22735746",
+              "mode": 420,
+              "path": "server/internal/modules/scan/application/scan_create_failure_test.go",
+              "size": 4420
+            },
+            {
+              "digest": "sha256:365d6687dc9cbe918ff6734cf434c97064d0955bf943848d0e8359a7ecfd07fa",
+              "mode": 420,
+              "path": "server/internal/modules/scan/application/scan_create_failure.go",
+              "size": 6017
             },
             {
               "digest": "sha256:3b3ae5f56f941c176fa1eeacff684e02af19f54abcd5b1a97ac141874b764fec",
@@ -28295,16 +28323,22 @@
               "size": 423
             },
             {
-              "digest": "sha256:3462c6cb25c67cc10677bd3f355a0c05c0efce3791abe925a9c929ec040ad375",
+              "digest": "sha256:e589ebfbae633a5b8cad9ea9dd0293182030edbff6df6780d7a3f38434b8d929",
               "mode": 420,
               "path": "server/internal/modules/scan/handler/scan_command_test.go",
-              "size": 32927
+              "size": 39251
             },
             {
-              "digest": "sha256:2ef2295ac0257ab67686201f14f6dacbbf78438d9b194afe48970a378382166d",
+              "digest": "sha256:80b3ee692a4313204eca5acc3640b1db8e49de8c16a75dd0bea452afd2d89dd3",
               "mode": 420,
               "path": "server/internal/modules/scan/handler/scan_command.go",
-              "size": 8598
+              "size": 8702
+            },
+            {
+              "digest": "sha256:00bcda960841f290553edfc6d3b6b6039b92ed06c44e05696b3ce633e05d5889",
+              "mode": 420,
+              "path": "server/internal/modules/scan/handler/scan_create_error_writer.go",
+              "size": 1676
             },
             {
               "digest": "sha256:e0a3aebe8f38a2a7292e9de30243e8d03d51b0286ec5788ebd8508600da7ee87",
@@ -31258,8 +31292,8 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5",
-        "digest": "sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5",
+        "ref": "ghcr.io/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec",
+        "digest": "sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
@@ -31267,8 +31301,8 @@
       },
       "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "tag": "v0.0.1-alpha.242",
+        "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de"
       },
       "evidence": {
         "image": "runtime-evidence/bootstrap.json",
@@ -43311,7 +43345,7 @@
       "sourceRelease": {
         "tag": "v0.0.1-alpha.234",
         "publicMergeCommit": "e3727ce6df506940f97c8ae31a3e4fb9c8f6ad4a",
-        "compositionDigest": "sha256:f8b2e67d3e5ab9e3f96c3fa3dd2802b26493f9e426bc0d9c6e8dba9980271e65"
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "runtime-evidence/frontend.json",
@@ -43384,7 +43418,7 @@
       "sourceRelease": {
         "tag": "v0.0.1-alpha.176",
         "publicMergeCommit": "64294aa8c3d5d9600376f10b4d60945ab0aa5f5c",
-        "compositionDigest": "sha256:f8b2e67d3e5ab9e3f96c3fa3dd2802b26493f9e426bc0d9c6e8dba9980271e65"
+        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
       },
       "evidence": {
         "image": "runtime-evidence/nginx.json",
@@ -43400,7 +43434,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:c5eb16802ed03704166be89557655fc51808d9bac55f228d7ba47310afc9fa21",
+        "digest": "sha256:782d8184e872ae9be3d46b4c86bbe2f2def7ac94daaf544c66a3cc92e22a1311",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -45882,10 +45916,10 @@
               "size": 3192
             },
             {
-              "digest": "sha256:10059fd432da166a0b03daad41ff6b37d00b5f30d45edf5e01eee3c34f096d8a",
+              "digest": "sha256:17a2aee484adb87cbc4d54d3d3524d8cb43d24a6c85a212f5585bb1b36ae96cc",
               "mode": 420,
               "path": "server/internal/dto/http_error.go",
-              "size": 8022
+              "size": 8646
             },
             {
               "digest": "sha256:15e17382d6f2d11e4f86292f8c88f74bd8964eb92a5591d62ed2b5e46d3461ca",
@@ -46608,16 +46642,16 @@
               "size": 4481
             },
             {
-              "digest": "sha256:0e0c27b05bf58498998d5a9f92bd204d3f526ad9ced2b574ed642bf1deab9fdb",
+              "digest": "sha256:f69d11d4528edaaa1acac0b5ed5fa9ebb9c919512b7274260738b14712ae4f04",
               "mode": 420,
               "path": "server/internal/mcp/adapters/scan_operation_test.go",
-              "size": 1771
+              "size": 4796
             },
             {
-              "digest": "sha256:941b060dc78dfd8a9ceb6a596a3b9f45ce2faa5aa194d95be1ec5f0040086675",
+              "digest": "sha256:b502e2bdf6267da96d4783f47f01de311e571aa0bb8df0f9c23e0a6bd2d485fc",
               "mode": 420,
               "path": "server/internal/mcp/adapters/scan_operation.go",
-              "size": 6181
+              "size": 7191
             },
             {
               "digest": "sha256:cee50340314c84cf5913ca822875233c9ba62ded87d067204aa8024250b71f11",
@@ -46704,10 +46738,10 @@
               "size": 1424
             },
             {
-              "digest": "sha256:7098a1eef94a648a4b431542d95ce569cab1348dc4c614b8bd303b343fd3ab5d",
+              "digest": "sha256:5e13a887f4e6dc39d11a477f4bbb006fbf6eda96d3b1822d540b0e62a8fc2cfe",
               "mode": 420,
               "path": "server/internal/mcp/errors/errors.go",
-              "size": 4650
+              "size": 6931
             },
             {
               "digest": "sha256:17a9cd486fc465093c2058b373d05265d032ef7d473d3f8fe76da90f637222f4",
@@ -46734,10 +46768,10 @@
               "size": 819
             },
             {
-              "digest": "sha256:6588dd3b01be8bb017ed1f85cc1cb2f99249b3a0971602faff9c01aa844cd210",
+              "digest": "sha256:614863d1c4c66a2597302b6384805fcc9322a9a2f4d449b26aed010bcc83b07b",
               "mode": 420,
               "path": "server/internal/mcp/README.md",
-              "size": 6910
+              "size": 7948
             },
             {
               "digest": "sha256:f6b4cf7b7ad8ec1c000986dc63b3e4d79a3412abc108bd784e28875cd9486d2e",
@@ -46788,10 +46822,10 @@
               "size": 12901
             },
             {
-              "digest": "sha256:a5cdf7cf3dd211702b04099f6236499ba236d5c76951f645196bf0eb8685349e",
+              "digest": "sha256:196e414985107e877c276598b0793c5c71510cd42e477c6ad6bbfeafc67c942b",
               "mode": 420,
               "path": "server/internal/mcp/tools/mutation_operation_handlers_test.go",
-              "size": 6395
+              "size": 8838
             },
             {
               "digest": "sha256:72b62a7d88103927d6a044d90fc0b3e74f72d7de58a85cad4e0455c5b5bcdf42",
@@ -46812,10 +46846,10 @@
               "size": 19204
             },
             {
-              "digest": "sha256:0d4ed85098c8843354984d36413352c73d1c49c14d2f53e99f8423faaa787b26",
+              "digest": "sha256:aefb531e5f7a7b25395e32b6972242bc9dc2675426bce929dc3291802a5f6537",
               "mode": 420,
               "path": "server/internal/mcp/tools/registry.go",
-              "size": 16271
+              "size": 16793
             },
             {
               "digest": "sha256:f6b12f9c887e766be7db8bb1ac90f18fc9e2e6710b460ce73eebeda6c34b79ff",
@@ -50142,10 +50176,10 @@
               "size": 3799
             },
             {
-              "digest": "sha256:c88be2e55841a6239082c2210cdebe60cc563f5e0380459e398f1ab2ed06bfe8",
+              "digest": "sha256:f08b2d9b025e1c400e1d5e0145dcff03730318cca2e4e76f2720187484bf9fae",
               "mode": 420,
               "path": "server/internal/modules/httpdto/http.go",
-              "size": 2538
+              "size": 2665
             },
             {
               "digest": "sha256:de17815eaca872d5a7321a7903d5945edc8cb3d54c7468588b5f4e073bdf584e",
@@ -51456,10 +51490,10 @@
               "size": 10063
             },
             {
-              "digest": "sha256:2b5ade4ae4de73eca17766e92195f99c7cc5d4b67eff039bb877ef9510bbd859",
+              "digest": "sha256:64517027f6555077e513562a11de3df741daf21d8206912374fb555624ef0132",
               "mode": 420,
               "path": "server/internal/modules/scan/application/config_resource_validation.go",
-              "size": 9766
+              "size": 10007
             },
             {
               "digest": "sha256:b3839167bed271d12e465171f728dd0ca1d7db88653fe3d9ba8dc97cbfe7cbe9",
@@ -51510,7 +51544,7 @@
               "size": 4025
             },
             {
-              "digest": "sha256:20b88c7b2e5dab58138e0ff62cf851011bb8dac2e7a8f8643beb2851712fed07",
+              "digest": "sha256:d76f02991bca1d35d83a5f7f2c435634e2be1c62116b5d78ad3b750a92cab804",
               "mode": 420,
               "path": "server/internal/modules/scan/application/facade_scan_create.go",
               "size": 6112
@@ -51582,10 +51616,10 @@
               "size": 27322
             },
             {
-              "digest": "sha256:77bf9568df0994f40a57f0f9dc32f803038fa49ec0424eefb91fef924c7c0b18",
+              "digest": "sha256:1ee031604f8fbb9b4ae77d3935e89aa6356b49d24f9bf296f322ea889b90e35b",
               "mode": 420,
               "path": "server/internal/modules/scan/application/plan_task.go",
-              "size": 22469
+              "size": 23848
             },
             {
               "digest": "sha256:e16734b263ecce4d0277952b1f1e478a770e38b95718cbe9b3e75f6efbd9aaaa",
@@ -51688,6 +51722,18 @@
               "mode": 420,
               "path": "server/internal/modules/scan/application/scan_create_execute.go",
               "size": 12473
+            },
+            {
+              "digest": "sha256:6fa22bc4dc0c504bbf149c7bd28cc955b1002cba855643f362ec275a22735746",
+              "mode": 420,
+              "path": "server/internal/modules/scan/application/scan_create_failure_test.go",
+              "size": 4420
+            },
+            {
+              "digest": "sha256:365d6687dc9cbe918ff6734cf434c97064d0955bf943848d0e8359a7ecfd07fa",
+              "mode": 420,
+              "path": "server/internal/modules/scan/application/scan_create_failure.go",
+              "size": 6017
             },
             {
               "digest": "sha256:3b3ae5f56f941c176fa1eeacff684e02af19f54abcd5b1a97ac141874b764fec",
@@ -52110,16 +52156,22 @@
               "size": 423
             },
             {
-              "digest": "sha256:3462c6cb25c67cc10677bd3f355a0c05c0efce3791abe925a9c929ec040ad375",
+              "digest": "sha256:e589ebfbae633a5b8cad9ea9dd0293182030edbff6df6780d7a3f38434b8d929",
               "mode": 420,
               "path": "server/internal/modules/scan/handler/scan_command_test.go",
-              "size": 32927
+              "size": 39251
             },
             {
-              "digest": "sha256:2ef2295ac0257ab67686201f14f6dacbbf78438d9b194afe48970a378382166d",
+              "digest": "sha256:80b3ee692a4313204eca5acc3640b1db8e49de8c16a75dd0bea452afd2d89dd3",
               "mode": 420,
               "path": "server/internal/modules/scan/handler/scan_command.go",
-              "size": 8598
+              "size": 8702
+            },
+            {
+              "digest": "sha256:00bcda960841f290553edfc6d3b6b6039b92ed06c44e05696b3ce633e05d5889",
+              "mode": 420,
+              "path": "server/internal/modules/scan/handler/scan_create_error_writer.go",
+              "size": 1676
             },
             {
               "digest": "sha256:e0a3aebe8f38a2a7292e9de30243e8d03d51b0286ec5788ebd8508600da7ee87",
@@ -55073,8 +55125,8 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-server@sha256:5ec43d21e3b2531301e955498377942387043fbc7c940c56744537c078dec1e0",
-        "digest": "sha256:5ec43d21e3b2531301e955498377942387043fbc7c940c56744537c078dec1e0",
+        "ref": "ghcr.io/yyhuni/lunafox-server@sha256:7b0aa893c6063fe265fd580b90769fe01a982d28bb3566ef43724c448f704b88",
+        "digest": "sha256:7b0aa893c6063fe265fd580b90769fe01a982d28bb3566ef43724c448f704b88",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
@@ -55082,8 +55134,8 @@
       },
       "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f"
+        "tag": "v0.0.1-alpha.242",
+        "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de"
       },
       "evidence": {
         "image": "runtime-evidence/server.json",
@@ -55098,7 +55150,7 @@
     "runtimeCompositionSchemaVersion": 1
   },
   "manifestBinding": {
-    "manifestDigest": "sha256:cb235ef1444e3f0f8ff8f162765f33ce2221061b458b97637fb327e3be8f58d5"
+    "manifestDigest": "sha256:f34384840bc855e77bf6dc7edf3db6827fb6e4a34113d37e54c2ae461efbc5d3"
   },
-  "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+  "compositionDigest": "sha256:362a849dd58fd15fc08908d2d910e80c1ed1412828a2b86bfa5d8b38497cefe8"
 }

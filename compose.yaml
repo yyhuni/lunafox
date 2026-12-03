@@ -42,7 +42,7 @@ services:
         max-size: 10m
         max-file: '3'
   config-init:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec
     restart: 'no'
     network_mode: none
     depends_on:
@@ -143,11 +143,11 @@ services:
         max-size: 10m
         max-file: '3'
   server:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-server@sha256:5ec43d21e3b2531301e955498377942387043fbc7c940c56744537c078dec1e0
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-server@sha256:7b0aa893c6063fe265fd580b90769fe01a982d28bb3566ef43724c448f704b88
     restart: unless-stopped
     environment:
-      RELEASE_VERSION: 0.0.1-alpha.241
-      AGENT_VERSION: 0.0.1-alpha.241
+      RELEASE_VERSION: 0.0.1-alpha.242
+      AGENT_VERSION: 0.0.1-alpha.242
       AGENT_IMAGE_REF: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-agent@sha256:a8ab05614178ebcf04d523b2c810c5390ea01437e90985a83ff40185d61e8eb0
       RELEASE_CHANNEL: canary
       RELEASE_METADATA_BASE_URL: https://raw.githubusercontent.com/yyhuni/lunafox/release-channel
@@ -253,7 +253,7 @@ services:
         max-size: 10m
         max-file: '3'
   bootstrap:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec
     restart: 'no'
     depends_on:
       config-init:
@@ -263,8 +263,8 @@ services:
       migrate:
         condition: service_completed_successfully
     environment:
-      RELEASE_VERSION: 0.0.1-alpha.241
-      AGENT_VERSION: 0.0.1-alpha.241
+      RELEASE_VERSION: 0.0.1-alpha.242
+      AGENT_VERSION: 0.0.1-alpha.242
       JWT_SECRET_FILE: /run/lunafox-config/jwt-secret
       PUBLIC_HOST: ${PUBLIC_HOST:?PUBLIC_HOST is required}
       PUBLIC_PORT: ${PUBLIC_PORT:?PUBLIC_PORT is required}
@@ -307,7 +307,7 @@ services:
         max-size: 10m
         max-file: '3'
   migrate:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec
     restart: 'no'
     entrypoint:
     - /usr/local/bin/server
@@ -398,7 +398,7 @@ services:
         max-size: 10m
         max-file: '3'
   cert-init:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec
     restart: 'no'
     depends_on:
       engine-preheater:
@@ -431,7 +431,7 @@ services:
       ENGINE_INSTALL_REGISTRY: ${ENGINE_INSTALL_REGISTRY:-${RELEASE_REGISTRY:-docker.io}}
       AGENT_CONTROL_URL: http://server:9090
       AGENT_BOOTSTRAP_CREDENTIALS_PATH: /var/lib/lunafox-agent/bootstrap.json
-      AGENT_VERSION: 0.0.1-alpha.241
+      AGENT_VERSION: 0.0.1-alpha.242
       AGENT_HOSTNAME: lunafox-agent
       LUNAFOX_AGENT_CONTAINER_NAME: lunafox-agent
       LUNAFOX_AGENT_DISABLE_SELF_UPDATE: 'true'
@@ -452,7 +452,7 @@ services:
       lunafox.logs.component: agent
       lunafox.logs.container: lunafox-agent
   upgrader:
-    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:f9af12eaebbe10d1643c10527463602e6f86a6ccdc30b082c6f0fd9862a9b3e5
+    image: ${RELEASE_REGISTRY:-docker.io}/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec
     restart: unless-stopped
     network_mode: none
     entrypoint:
