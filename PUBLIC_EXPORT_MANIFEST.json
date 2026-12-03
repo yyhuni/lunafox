@@ -92,7 +92,7 @@
       "type": "file",
       "mode": "0644",
       "size": 9181,
-      "sha256": "88f7c205ca59ecd5e3e1a4176203e0e46912c0a5448c3586d3cedad35a3a64e3"
+      "sha256": "54ce8bfb6c833b8c1d78af845523f9edb44842af4f3afa4379902347671bfa9a"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/lunafox-agent-linux-amd64",
