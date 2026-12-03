@@ -17,8 +17,14 @@ to the whole batch, not a tenant, user scope, or data-isolation selector. The
 official `github.com/modelcontextprotocol/go-sdk` dependency is consumed only
 by `transport` and `tools` registration code; REST handlers remain independent.
 
-The first release supports only MCP `2026-07-28`, stateless POST requests, and
-the existing Server public HTTPS edge. A valid active static Bearer MCP key is
+The endpoint serves every published MCP revision the pinned official SDK supports
+(`2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) as stateless POST
+requests on the existing Server public HTTPS edge. Clients negotiate the revision: a
+`2026-07-28` request carries the per-request `Mcp-Method` / `Mcp-Name` / `_meta` contract,
+while an earlier revision opens with the `initialize` handshake and never sends those headers.
+Negotiation adds no transport state: GET stays `405`, no session identifier is issued, and no
+event stream is kept open. A revision outside the supported set is answered with JSON-RPC
+`-32022` and the supported list. A valid active static Bearer MCP key is
 the only call-authentication condition. Origin is intentionally ignored: this
 does not provide browser cross-origin or DNS-rebinding protection. A security
 review is mandatory before adding browser MCP clients, Cookie/session auth,

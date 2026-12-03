@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -429,7 +430,7 @@ func TestHandlerAdmissionBoundaries(t *testing.T) {
 		}
 	})
 
-	t.Run("advertises only the supported protocol version", func(t *testing.T) {
+	t.Run("advertises every supported protocol version", func(t *testing.T) {
 		request := newMCPRequest(t, "server/discover", "", true)
 		response := httptest.NewRecorder()
 		handler.ServeHTTP(response, request)
@@ -444,18 +445,28 @@ func TestHandlerAdmissionBoundaries(t *testing.T) {
 		if err := json.Unmarshal(response.Body.Bytes(), &envelope); err != nil {
 			t.Fatalf("decode discover response: %v", err)
 		}
-		if len(envelope.Result.SupportedVersions) != 1 || envelope.Result.SupportedVersions[0] != ProtocolVersion {
-			t.Fatalf("supported versions = %#v, want only %q", envelope.Result.SupportedVersions, ProtocolVersion)
+		if !slices.Equal(envelope.Result.SupportedVersions, supportedProtocolVersions) {
+			t.Fatalf("supported versions = %#v, want %#v", envelope.Result.SupportedVersions, supportedProtocolVersions)
 		}
 	})
 
-	t.Run("rejects unsupported protocol versions", func(t *testing.T) {
+	t.Run("rejects a revision outside the supported set with a negotiable error", func(t *testing.T) {
 		request := newMCPRequest(t, "server/discover", "", true)
-		request.Header.Set("MCP-Protocol-Version", "2025-11-25")
+		request.Header.Set("MCP-Protocol-Version", "2024-01-01")
 		response := httptest.NewRecorder()
 		handler.ServeHTTP(response, request)
 		if response.Code != http.StatusBadRequest {
 			t.Fatalf("unsupported protocol response = %d", response.Code)
+		}
+		body := response.Body.String()
+		if body == "" {
+			t.Fatal("unsupported-version response body is empty")
+		}
+		if !strings.Contains(body, `"code":-32022`) || !strings.Contains(body, `"requested":"2024-01-01"`) {
+			t.Fatalf("expected a structured unsupported-version error, body=%s", body)
+		}
+		if !strings.Contains(body, `"supported":["`+ProtocolVersion+`"`) {
+			t.Fatalf("expected the supported set in error data, body=%s", body)
 		}
 	})
 
@@ -481,15 +492,22 @@ func TestHandlerAdmissionBoundaries(t *testing.T) {
 		}
 	})
 
-	t.Run("rejects the legacy initialize handshake", func(t *testing.T) {
-		body := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28"}}`
+	t.Run("accepts the released initialize handshake without transport state", func(t *testing.T) {
+		body := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"` + protocolVersion20251125 + `","capabilities":{},"clientInfo":{"name":"claude-code","version":"2.1.0"}}}`
 		request := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
-		request.Header.Set("MCP-Protocol-Version", ProtocolVersion)
+		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("Accept", "application/json, text/event-stream")
 		request.Header.Set("Authorization", "Bearer "+transportTestSecret)
 		response := httptest.NewRecorder()
 		handler.ServeHTTP(response, request)
-		if response.Code != http.StatusBadRequest {
-			t.Fatalf("legacy initialize response = %d", response.Code)
+		if response.Code != http.StatusOK {
+			t.Fatalf("legacy initialize response = %d body=%s", response.Code, response.Body.String())
+		}
+		if sessionID := response.Header().Get("Mcp-Session-Id"); sessionID != "" {
+			t.Fatalf("stateless endpoint issued a session id: %q", sessionID)
+		}
+		if !strings.Contains(response.Body.String(), `"protocolVersion":"`+protocolVersion20251125+`"`) {
+			t.Fatalf("initialize did not negotiate the requested revision: %s", response.Body.String())
 		}
 	})
 
@@ -547,6 +565,127 @@ func TestHandlerAdmissionBoundaries(t *testing.T) {
 
 	if event := emitter.last(); event.Method != "tools/call" || event.ErrorCode != "-32602" {
 		t.Fatalf("unknown tool audit event = %+v", event)
+	}
+}
+
+// A released client speaks an earlier revision and never sends the 2026-07-28 request headers.
+// This is the interoperability path the single-version gate used to reject outright.
+func TestHandlerServesLegacyProtocolRevisions(t *testing.T) {
+	handler, emitter := newTransportHandlerForTest(transportTargetReader{
+		list: func(_ context.Context, _ tools.TargetQuery) (tools.Page[tools.TargetRecord], error) {
+			return tools.Page[tools.TargetRecord]{
+				Items:     []tools.TargetRecord{{ID: 1, Name: "example.test", Type: "domain"}},
+				TotalSize: 1,
+			}, nil
+		},
+	}, nil)
+	server := httptest.NewServer(handler)
+	defer server.Close()
+
+	post := func(t *testing.T, body string) (int, string) {
+		t.Helper()
+		request, err := http.NewRequest(http.MethodPost, server.URL, strings.NewReader(body))
+		if err != nil {
+			t.Fatalf("build request: %v", err)
+		}
+		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("Accept", "application/json, text/event-stream")
+		request.Header.Set("Authorization", "Bearer "+transportTestSecret)
+		response, err := http.DefaultClient.Do(request)
+		if err != nil {
+			t.Fatalf("send request: %v", err)
+		}
+		defer func() { _ = response.Body.Close() }()
+		payload, err := io.ReadAll(response.Body)
+		if err != nil {
+			t.Fatalf("read response: %v", err)
+		}
+		return response.StatusCode, string(payload)
+	}
+
+	for _, version := range []string{protocolVersion20251125, protocolVersion20250618} {
+		t.Run(version, func(t *testing.T) {
+			status, body := post(t, `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"`+version+`","capabilities":{},"clientInfo":{"name":"released-client","version":"1.0.0"}}}`)
+			if status != http.StatusOK || !strings.Contains(body, `"protocolVersion":"`+version+`"`) {
+				t.Fatalf("initialize status=%d body=%s", status, body)
+			}
+			if status, _ = post(t, `{"jsonrpc":"2.0","method":"notifications/initialized"}`); status != http.StatusAccepted {
+				t.Fatalf("initialized notification status=%d", status)
+			}
+			status, body = post(t, `{"jsonrpc":"2.0","id":2,"method":"tools/list"}`)
+			if status != http.StatusOK || !strings.Contains(body, tools.ToolListTargets) {
+				t.Fatalf("tools/list status=%d body=%s", status, body)
+			}
+			status, body = post(t, `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"`+tools.ToolListTargets+`","arguments":{}}}`)
+			if status != http.StatusOK || !strings.Contains(body, `"items"`) || !strings.Contains(body, `"total_size"`) {
+				t.Fatalf("tools/call status=%d body=%s", status, body)
+			}
+		})
+	}
+
+	if event := emitter.last(); event.ResultCategory != "success" {
+		t.Fatalf("last audit event = %+v, want a successful tool call", event)
+	}
+}
+
+// The declared revision set duplicates an upstream fact. Serving each entry end-to-end fails
+// loudly when the pinned SDK stops serving one, instead of silently downgrading clients.
+func TestHandlerServesEveryDeclaredProtocolRevision(t *testing.T) {
+	handler, _ := newTransportHandlerForTest(transportTargetReader{}, nil)
+
+	for _, version := range supportedProtocolVersions {
+		t.Run(version, func(t *testing.T) {
+			var request *http.Request
+			if version == ProtocolVersion {
+				request = newMCPRequest(t, "server/discover", "", true)
+			} else {
+				body := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"` + version + `","capabilities":{},"clientInfo":{"name":"revision-probe","version":"1"}}}`
+				var err error
+				request, err = http.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
+				if err != nil {
+					t.Fatalf("build request: %v", err)
+				}
+				request.Header.Set("Content-Type", "application/json")
+				request.Header.Set("Accept", "application/json, text/event-stream")
+				request.Header.Set("Authorization", "Bearer "+transportTestSecret)
+			}
+			response := httptest.NewRecorder()
+			handler.ServeHTTP(response, request)
+			if response.Code != http.StatusOK {
+				t.Fatalf("revision %s served with status %d body=%s", version, response.Code, response.Body.String())
+			}
+		})
+	}
+}
+
+// An initialize body is an offer, not a negotiated claim: the specification requires the server
+// to answer with a revision it supports instead of rejecting the offer. Admission therefore gates
+// only the MCP-Protocol-Version header, which a client sends after it has something to claim.
+func TestHandlerNegotiatesUnsupportedInitializeOffer(t *testing.T) {
+	handler, _ := newTransportHandlerForTest(transportTargetReader{}, nil)
+	body := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-01-01","capabilities":{},"clientInfo":{"name":"ancient-client","version":"1"}}}`
+	request, err := http.NewRequest(http.MethodPost, "/mcp", strings.NewReader(body))
+	if err != nil {
+		t.Fatalf("build request: %v", err)
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", "application/json, text/event-stream")
+	request.Header.Set("Authorization", "Bearer "+transportTestSecret)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	if response.Code != http.StatusOK {
+		t.Fatalf("initialize offer response = %d body=%s", response.Code, response.Body.String())
+	}
+	var envelope struct {
+		Result struct {
+			ProtocolVersion string `json:"protocolVersion"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(response.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode initialize response: %v", err)
+	}
+	if !isSupportedProtocolVersion(envelope.Result.ProtocolVersion) {
+		t.Fatalf("server negotiated unsupported revision %q", envelope.Result.ProtocolVersion)
 	}
 }
 
