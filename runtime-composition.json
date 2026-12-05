@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "lunafox.runtime-composition",
-  "releaseTag": "v0.0.1-alpha.242",
-  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
-  "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de",
+  "releaseTag": "v0.0.1-alpha.244",
+  "sourceRevisionDigest": "sha256:750c74355749a7de4c8b214b8e34e648942b7551a65cd3e2309512697a3df2a9",
+  "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701",
   "components": [
     {
       "id": "engine.lunafox.directory_scan.package",
@@ -12,7 +12,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:5ec56c0f5bdb2595c402f1d9204924a6a58cebeed3a256f85030b64b79d54479",
+        "digest": "sha256:8c51af2d973b6250d7a3b63c188f27bd4e9984dc4e308ee7b587c3b4d84eb399",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -27,8 +27,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -73,10 +73,10 @@
               "size": 20602
             },
             {
-              "digest": "sha256:67960bb2ae45900c0369a89ecf42b547e68392936e68b9f66d0fe1ea0907fd16",
+              "digest": "sha256:ad2afb0aa03a47e0cedd80104b3466b029fea2f38f3f32f1426a5b55e69c2ad6",
               "mode": 420,
               "path": "extensions/engines/directory_scan/Dockerfile",
-              "size": 4791
+              "size": 4793
             },
             {
               "digest": "sha256:3fa8298f98d5de43ce8fe80a092690d0416d9eb4b2cc60d8cf5faffebd8b09a4",
@@ -1264,14 +1264,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-directory-scan@sha256:c008ddc3050d007b7dcc967c726122988fbc02904a18e60f281ee1f653bc4dcd",
-        "digest": "sha256:c008ddc3050d007b7dcc967c726122988fbc02904a18e60f281ee1f653bc4dcd"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-directory-scan@sha256:e8c84a98974759d9020ecea7a785ac47bdab64ea088ba3083a3d5befa5975d61",
+        "digest": "sha256:e8c84a98974759d9020ecea7a785ac47bdab64ea088ba3083a3d5befa5975d61"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-directory_scan.json",
@@ -1287,7 +1286,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:d35f2aa1a9d19775233a359ac95f8125115a79d0e0874323a557dcc593f68807",
+        "digest": "sha256:d05809ed5f59c1a1bd62cc2de0629fbe460f4c42a68ddfcb2a305485a5d40f6f",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -1302,8 +1301,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -1347,10 +1346,10 @@
               "size": 20602
             },
             {
-              "digest": "sha256:67960bb2ae45900c0369a89ecf42b547e68392936e68b9f66d0fe1ea0907fd16",
+              "digest": "sha256:ad2afb0aa03a47e0cedd80104b3466b029fea2f38f3f32f1426a5b55e69c2ad6",
               "mode": 420,
               "path": "extensions/engines/directory_scan/Dockerfile",
-              "size": 4791
+              "size": 4793
             },
             {
               "digest": "sha256:3fa8298f98d5de43ce8fe80a092690d0416d9eb4b2cc60d8cf5faffebd8b09a4",
@@ -2538,18 +2537,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-directory-scan@sha256:daaf137ce76f1d9f5aa4ad65ed848a75522440d2cfcde320a34bb8fa8f6d3cc4",
-        "digest": "sha256:daaf137ce76f1d9f5aa4ad65ed848a75522440d2cfcde320a34bb8fa8f6d3cc4",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-directory-scan@sha256:a3514f370e3c0d8e044359fb4dc1a0d0c3bae280ee271231beffd51240c99e83",
+        "digest": "sha256:a3514f370e3c0d8e044359fb4dc1a0d0c3bae280ee271231beffd51240c99e83",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-directory_scan.json",
@@ -2565,7 +2563,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:57fa2597304a8d491d0f4f3da5c28a981d61895596207e39f12477ce39ab18d4",
+        "digest": "sha256:c5ce488661d2687f106e836d6a19978a2e70ea00b9bf3377e3a6f4b010bdc80d",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -2580,8 +2578,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -2620,10 +2618,10 @@
               "size": 19077
             },
             {
-              "digest": "sha256:065ccdd9a3357330fbb1e43ede20aca7de916e4e6b40415eb07bfd8146876bba",
+              "digest": "sha256:1bbb01b789410e9ac679f7a7cbe9f3cd5d3167a8bd0fec94fdd47936168da18d",
               "mode": 420,
               "path": "extensions/engines/fingerprint_detection/Dockerfile",
-              "size": 6252
+              "size": 6254
             },
             {
               "digest": "sha256:8665f3fc64b27adf9710c31d6a5adca2d0c36757e78abf58df1d83c54d0c5062",
@@ -3691,14 +3689,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-fingerprint-detection@sha256:6db24f42660b9bdcc6e7783c27de7bdef18bce0fde3b27b6b05ae47950622ecc",
-        "digest": "sha256:6db24f42660b9bdcc6e7783c27de7bdef18bce0fde3b27b6b05ae47950622ecc"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-fingerprint-detection@sha256:6a5baba55a98a4fb7bbeb1b3d612943c01c018eb667e9402b796d56c8925f298",
+        "digest": "sha256:6a5baba55a98a4fb7bbeb1b3d612943c01c018eb667e9402b796d56c8925f298"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-fingerprint_detection.json",
@@ -3714,7 +3711,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:04877b2f996a7cd1c476b7c7b6e629b1ac98df5f8e5cc4ce3d9bc28b292e33ff",
+        "digest": "sha256:9f8abc1b90955cef9699d6061b13ae55c312984b461d4b2349526e47f58eda50",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -3729,8 +3726,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -3768,10 +3765,10 @@
               "size": 19077
             },
             {
-              "digest": "sha256:065ccdd9a3357330fbb1e43ede20aca7de916e4e6b40415eb07bfd8146876bba",
+              "digest": "sha256:1bbb01b789410e9ac679f7a7cbe9f3cd5d3167a8bd0fec94fdd47936168da18d",
               "mode": 420,
               "path": "extensions/engines/fingerprint_detection/Dockerfile",
-              "size": 6252
+              "size": 6254
             },
             {
               "digest": "sha256:8665f3fc64b27adf9710c31d6a5adca2d0c36757e78abf58df1d83c54d0c5062",
@@ -4839,18 +4836,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-fingerprint-detection@sha256:656696550f627cbc63c8963f738503db0aac40439e7e3ddcae2cfdb4407419fa",
-        "digest": "sha256:656696550f627cbc63c8963f738503db0aac40439e7e3ddcae2cfdb4407419fa",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-fingerprint-detection@sha256:62177b5f0e49af5e3c453d0ff31554e0f403d3862ddef3dbc7c371a3c5896da0",
+        "digest": "sha256:62177b5f0e49af5e3c453d0ff31554e0f403d3862ddef3dbc7c371a3c5896da0",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-fingerprint_detection.json",
@@ -4866,7 +4862,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:5071084c1dd9eb61fd5a7d48ba9ecb42fd39d21297578279748f159da3ae8365",
+        "digest": "sha256:046e8bb7d19a281c7a04e768e69b1ede9ad2b8ac0ae5ee7558eac5ecdf95958f",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -4881,8 +4877,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -4921,10 +4917,10 @@
               "size": 19680
             },
             {
-              "digest": "sha256:ef6868f9bb5c992a144dea2213a64b335dc164a2599bbb480fd53ee5bc23051c",
+              "digest": "sha256:8f307fd02496a840757cdfb24edc3cf5e67bf671f728ffbf5dbf2d4711ed0733",
               "mode": 420,
               "path": "extensions/engines/nuclei_vulnerability/Dockerfile",
-              "size": 5048
+              "size": 5050
             },
             {
               "digest": "sha256:b8384cc37cb2f5b7dd9fb3d60f375b3e2fd2de36246d81b77ecb10f15cc7b046",
@@ -6034,14 +6030,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-nuclei-vulnerability@sha256:cc85192a3694ea211c55a6b65eda91b0275eca23768bf13fd94d63461ac357ee",
-        "digest": "sha256:cc85192a3694ea211c55a6b65eda91b0275eca23768bf13fd94d63461ac357ee"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-nuclei-vulnerability@sha256:97f80a30e1b05b573e1e42ea491dabd1aab91d064ace5c3923ea89ea7f9aee3b",
+        "digest": "sha256:97f80a30e1b05b573e1e42ea491dabd1aab91d064ace5c3923ea89ea7f9aee3b"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-nuclei_vulnerability.json",
@@ -6057,7 +6052,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:88b7e95b916d3928a5a46070d3a989af196466e8c4a17176f2e6ce65c82b5125",
+        "digest": "sha256:964d2b39ae814ab75fd9547868a99113de7ec6c6c964a90fefe10f10cc56e293",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -6072,8 +6067,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -6111,10 +6106,10 @@
               "size": 19680
             },
             {
-              "digest": "sha256:ef6868f9bb5c992a144dea2213a64b335dc164a2599bbb480fd53ee5bc23051c",
+              "digest": "sha256:8f307fd02496a840757cdfb24edc3cf5e67bf671f728ffbf5dbf2d4711ed0733",
               "mode": 420,
               "path": "extensions/engines/nuclei_vulnerability/Dockerfile",
-              "size": 5048
+              "size": 5050
             },
             {
               "digest": "sha256:b8384cc37cb2f5b7dd9fb3d60f375b3e2fd2de36246d81b77ecb10f15cc7b046",
@@ -7224,18 +7219,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-nuclei-vulnerability@sha256:158f290faa902e33888808c40dad308ff543dc8d4c32f82bd496298cdb675abc",
-        "digest": "sha256:158f290faa902e33888808c40dad308ff543dc8d4c32f82bd496298cdb675abc",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-nuclei-vulnerability@sha256:2e8f34d0a92967b9ddab8dce3f556ad69904030f3e04195fb09f00bdf73fdf77",
+        "digest": "sha256:2e8f34d0a92967b9ddab8dce3f556ad69904030f3e04195fb09f00bdf73fdf77",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-nuclei_vulnerability.json",
@@ -7251,7 +7245,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:e923dfe94bb9641c13fd910d9dda797f7186bbe7c07e6d030b7ffb9bc51a8502",
+        "digest": "sha256:e54eff7755973460a0a475a8c244020fe6b3975fed3d7a2dce07b7c060417a0e",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -7266,8 +7260,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -7336,10 +7330,10 @@
               "size": 5344
             },
             {
-              "digest": "sha256:f8b5c4bb918058875ec9258c3fe4b2c1f32debcb510b2aecb0d6b4fb9d195f11",
+              "digest": "sha256:cc73b803edd945675151b07167512c0b7538b710ad415c772b23766d0e6beb19",
               "mode": 420,
               "path": "extensions/engines/port_scan/Dockerfile",
-              "size": 4946
+              "size": 4948
             },
             {
               "digest": "sha256:9449fbf3de9f9f7135b7aa46c92f575b2e849a77b3fbaf08f54bf9f7e61ce1f5",
@@ -8449,14 +8443,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-port-scan@sha256:415c6f0b0911cb61797506c0e196c1c4d9223e8adde637af8efdd444ec862f85",
-        "digest": "sha256:415c6f0b0911cb61797506c0e196c1c4d9223e8adde637af8efdd444ec862f85"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-port-scan@sha256:89686d0f4792dabec30acdd4c6745f393561361b71210c64b88a30bcf7701e04",
+        "digest": "sha256:89686d0f4792dabec30acdd4c6745f393561361b71210c64b88a30bcf7701e04"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-port_scan.json",
@@ -8472,7 +8465,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:a1d8cf07894f022ca5b4f5802c64d8fbf694ee02a444400450097498ed97a0aa",
+        "digest": "sha256:f0f78391c640276ee422e0924cf8ab0f406213d1ac8939dd65dbefab435c83bc",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -8487,8 +8480,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -8556,10 +8549,10 @@
               "size": 5344
             },
             {
-              "digest": "sha256:f8b5c4bb918058875ec9258c3fe4b2c1f32debcb510b2aecb0d6b4fb9d195f11",
+              "digest": "sha256:cc73b803edd945675151b07167512c0b7538b710ad415c772b23766d0e6beb19",
               "mode": 420,
               "path": "extensions/engines/port_scan/Dockerfile",
-              "size": 4946
+              "size": 4948
             },
             {
               "digest": "sha256:9449fbf3de9f9f7135b7aa46c92f575b2e849a77b3fbaf08f54bf9f7e61ce1f5",
@@ -9669,18 +9662,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-port-scan@sha256:50753f08f804d712f7ef0fc81ae60b15b79b9f1395bec76077ae80f26bad60b8",
-        "digest": "sha256:50753f08f804d712f7ef0fc81ae60b15b79b9f1395bec76077ae80f26bad60b8",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-port-scan@sha256:409953233e946d2b2bc692d58bd473f3ed73ff0c5bb641bb7d11a0539c6cc00b",
+        "digest": "sha256:409953233e946d2b2bc692d58bd473f3ed73ff0c5bb641bb7d11a0539c6cc00b",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-port_scan.json",
@@ -9696,7 +9688,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:e0a17a4ae95c3f2e92baacfe242eec7b06c5c9c432a2dc19aae9017e0839a1b8",
+        "digest": "sha256:a02ae16183c0e3db9c2e81a6802fd6e0c635710b9df8c702f2c0dc39c452dc84",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -9706,8 +9698,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
-              "ref": "public.ecr.aws/docker/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
+              "identity": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+              "ref": "public.ecr.aws/docker/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
               "resolved": true
             },
             {
@@ -9751,7 +9743,7 @@
               "size": 18998
             },
             {
-              "digest": "sha256:dbb633f1442f60866a00b2ad11a6249bd26984e43adc38dfa0fc84efc0b063b7",
+              "digest": "sha256:b4ca2eea0e450ff928ad9f8cabfe5791fadd21c507b8716c0620a97d5ca74d89",
               "mode": 420,
               "path": "extensions/engines/screenshot/Dockerfile",
               "size": 9085
@@ -10852,14 +10844,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-screenshot@sha256:be4988abe73dc3030e8cb0893b3fec6e5ad49b18ca87394420d3b0483fd2cbc1",
-        "digest": "sha256:be4988abe73dc3030e8cb0893b3fec6e5ad49b18ca87394420d3b0483fd2cbc1"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-screenshot@sha256:7e74067a0c852ba4fb289455abbe2d345d26b23d6594165682c0fe7b3707d928",
+        "digest": "sha256:7e74067a0c852ba4fb289455abbe2d345d26b23d6594165682c0fe7b3707d928"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-screenshot.json",
@@ -10875,7 +10866,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:4818ed81123450d6d5da86afc2caf34f199060d8bda6ca398ac4b4142c30ff6c",
+        "digest": "sha256:9e25636af248f91d376486770e7ec29fae32e362f33c8bfad4390886feff9a5d",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -10885,8 +10876,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
-              "ref": "public.ecr.aws/docker/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818",
+              "identity": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+              "ref": "public.ecr.aws/docker/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
               "resolved": true
             },
             {
@@ -10929,7 +10920,7 @@
               "size": 18998
             },
             {
-              "digest": "sha256:dbb633f1442f60866a00b2ad11a6249bd26984e43adc38dfa0fc84efc0b063b7",
+              "digest": "sha256:b4ca2eea0e450ff928ad9f8cabfe5791fadd21c507b8716c0620a97d5ca74d89",
               "mode": 420,
               "path": "extensions/engines/screenshot/Dockerfile",
               "size": 9085
@@ -12030,18 +12021,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-screenshot@sha256:2fe144935ff20fd650e8fb9149962acf6180184ba2106ab0c6d82918311c079c",
-        "digest": "sha256:2fe144935ff20fd650e8fb9149962acf6180184ba2106ab0c6d82918311c079c",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-screenshot@sha256:e87a5def440f021621ddc0d9c91e0ccab9ba108b2ced52e44a229e4eee81596d",
+        "digest": "sha256:e87a5def440f021621ddc0d9c91e0ccab9ba108b2ced52e44a229e4eee81596d",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-screenshot.json",
@@ -12057,7 +12047,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:8b020b26e53f38b659f04e2f1dbacbd08b1325b8ff8d3e59a88d5cd3568dfa53",
+        "digest": "sha256:bb77cb1df2033af35d65b810468dd4c03f5e696a4d99eedcdd42fd8d4cf0d9d5",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -12072,8 +12062,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -12160,10 +12150,10 @@
               "size": 41
             },
             {
-              "digest": "sha256:aec3ca709daf7c3336493660c6518cdbfb416a443f701c491d7c3fa20fdccbea",
+              "digest": "sha256:09fd4ef095a5177291e667a76c80410630ffe34931c2f6ad4b90200a762d8921",
               "mode": 420,
               "path": "extensions/engines/subdomain_discovery/Dockerfile",
-              "size": 6876
+              "size": 6878
             },
             {
               "digest": "sha256:60b64bf4fc82b810b706b8d6eb4ffa57e37239bfdd9f3466067f225721cd41fa",
@@ -13315,14 +13305,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-subdomain-discovery@sha256:e5da17b8c51dcc2de3ddf2dc46d04528eea945a765fefafaef477a94bd805765",
-        "digest": "sha256:e5da17b8c51dcc2de3ddf2dc46d04528eea945a765fefafaef477a94bd805765"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-subdomain-discovery@sha256:85d73530b7631c0f25acd5e7fbc2d900ece87a98e0d778b555aaaea4232005a0",
+        "digest": "sha256:85d73530b7631c0f25acd5e7fbc2d900ece87a98e0d778b555aaaea4232005a0"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-subdomain_discovery.json",
@@ -13338,7 +13327,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:19f87a79ea1a3c7d940daf0955fa98a0fb876d06c8df1c35e267f0c0fde28bc0",
+        "digest": "sha256:099388d3b8da5d1bb6f2d40909038b20df35cb9a522d3e7376994052911fb3c6",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -13353,8 +13342,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -13440,10 +13429,10 @@
               "size": 41
             },
             {
-              "digest": "sha256:aec3ca709daf7c3336493660c6518cdbfb416a443f701c491d7c3fa20fdccbea",
+              "digest": "sha256:09fd4ef095a5177291e667a76c80410630ffe34931c2f6ad4b90200a762d8921",
               "mode": 420,
               "path": "extensions/engines/subdomain_discovery/Dockerfile",
-              "size": 6876
+              "size": 6878
             },
             {
               "digest": "sha256:60b64bf4fc82b810b706b8d6eb4ffa57e37239bfdd9f3466067f225721cd41fa",
@@ -14595,18 +14584,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-subdomain-discovery@sha256:0a3bbb53fb3eea0f0d2ddffd2df66f711591fc6cd9b39661448e35f1b161cb25",
-        "digest": "sha256:0a3bbb53fb3eea0f0d2ddffd2df66f711591fc6cd9b39661448e35f1b161cb25",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-subdomain-discovery@sha256:cc77f47eebbb3d77ab06bf311ece20ea8f717095b782a50633ba3026349167e2",
+        "digest": "sha256:cc77f47eebbb3d77ab06bf311ece20ea8f717095b782a50633ba3026349167e2",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-subdomain_discovery.json",
@@ -14622,7 +14610,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:5e33fd0ae5a9b5b6bbbb11cd006fec7359407f60f724c0b9b67ef89a60c98cf6",
+        "digest": "sha256:24525a467a9e4cb58030b01d0c5ea7a33ef75f67df109029ad8c09f9e358bd6e",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -14632,8 +14620,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -14684,10 +14672,10 @@
               "size": 20995
             },
             {
-              "digest": "sha256:5d857f9d5a837b720a476f115d25d720f4ce246c392c59d7e61007adde145ebb",
+              "digest": "sha256:310ffc73210f56d28e0a640085ca753f7a875fa49d0ef998d9d67ffd7f2dee53",
               "mode": 420,
               "path": "extensions/engines/url_collection/Dockerfile",
-              "size": 5673
+              "size": 5675
             },
             {
               "digest": "sha256:63d5446d4d66e16bc7a36dcb37807213fd0c450126074da6c725cdaced859b0a",
@@ -15815,14 +15803,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-url-collection@sha256:6e6d4fb1321474d71431f05ab3af29bb8141f7683837b9eaf124af7f34880832",
-        "digest": "sha256:6e6d4fb1321474d71431f05ab3af29bb8141f7683837b9eaf124af7f34880832"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-url-collection@sha256:df47fee687fed802a406a8578b9e774dbf45e7b28cebfcc5dcfec529e9b1d5a1",
+        "digest": "sha256:df47fee687fed802a406a8578b9e774dbf45e7b28cebfcc5dcfec529e9b1d5a1"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-url_collection.json",
@@ -15838,7 +15825,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:91bb1d688af5211d1a187d7efd55513ac100c7c1ecfe8220066f03338b4e1861",
+        "digest": "sha256:b711da1379853dd7d93b99164b225f5ccb4a4e75c241aa8b1dc4b70d913309a0",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -15848,8 +15835,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -15899,10 +15886,10 @@
               "size": 20995
             },
             {
-              "digest": "sha256:5d857f9d5a837b720a476f115d25d720f4ce246c392c59d7e61007adde145ebb",
+              "digest": "sha256:310ffc73210f56d28e0a640085ca753f7a875fa49d0ef998d9d67ffd7f2dee53",
               "mode": 420,
               "path": "extensions/engines/url_collection/Dockerfile",
-              "size": 5673
+              "size": 5675
             },
             {
               "digest": "sha256:63d5446d4d66e16bc7a36dcb37807213fd0c450126074da6c725cdaced859b0a",
@@ -17030,18 +17017,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-url-collection@sha256:e4d43c7bc2c03a1d1285f97fa8b701dc2c1d9fa29b7fad9604e88b3c342952cd",
-        "digest": "sha256:e4d43c7bc2c03a1d1285f97fa8b701dc2c1d9fa29b7fad9604e88b3c342952cd",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-url-collection@sha256:ba1b75f5a2dc9ea5fba37917b3140c95c4530357d674c3e23ec09a2fb9b43172",
+        "digest": "sha256:ba1b75f5a2dc9ea5fba37917b3140c95c4530357d674c3e23ec09a2fb9b43172",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-url_collection.json",
@@ -17057,7 +17043,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:6eb0fdea459426b69d78a867eb28d6b5653cc2724844ba739eaed53a53a98a08",
+        "digest": "sha256:bb4742db92170d027e39e8e03c74ff5a2a32fe28c9d1ebcab8f7a02c0a245073",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -17072,8 +17058,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -17142,10 +17128,10 @@
               "size": 5234
             },
             {
-              "digest": "sha256:e51cf399c341739b16583df1bb53e036137ab8a5e44d2a836128f8f3c985d94b",
+              "digest": "sha256:a1f8708ab15f32c365b6fce3dd47a93c590909c33df94bcaa3f821741833a261",
               "mode": 420,
               "path": "extensions/engines/website_discovery/Dockerfile",
-              "size": 4568
+              "size": 4570
             },
             {
               "digest": "sha256:928d977c4d3217f515e09ff7b1744251156540f89cf98b187fa49261760ef556",
@@ -18237,14 +18223,13 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-website-discovery@sha256:15e12d00f08a3038f484927e9ff60b40dba8676fe1615485f4ae463fa36b88a5",
-        "digest": "sha256:15e12d00f08a3038f484927e9ff60b40dba8676fe1615485f4ae463fa36b88a5"
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-website-discovery@sha256:287b8dd78be544f14c88c0f7d1a3ee2bf2a2bc1d8b1965f75d47054ae4cb876e",
+        "digest": "sha256:287b8dd78be544f14c88c0f7d1a3ee2bf2a2bc1d8b1965f75d47054ae4cb876e"
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-package-evidence/engine-lunafox-website_discovery.json",
@@ -18260,7 +18245,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:3a24306dd57574e8cc14aa547bd6cefa790148b69d40650ddc496876212e5fcb",
+        "digest": "sha256:e3df0a056c94ced7e3ea458f622b91ab9a7a41bd15e0a61b38c467ab222e6671",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -18275,8 +18260,8 @@
               "resolved": true
             },
             {
-              "identity": "sha256:cd1dba651b3080c3686ecf4e3c4220f026b521fb76978881737d24f200828b2b",
-              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20260113",
+              "identity": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+              "ref": "public.ecr.aws/docker/library/ubuntu:noble-20261120.1",
               "resolved": true
             }
           ],
@@ -18344,10 +18329,10 @@
               "size": 5234
             },
             {
-              "digest": "sha256:e51cf399c341739b16583df1bb53e036137ab8a5e44d2a836128f8f3c985d94b",
+              "digest": "sha256:a1f8708ab15f32c365b6fce3dd47a93c590909c33df94bcaa3f821741833a261",
               "mode": 420,
               "path": "extensions/engines/website_discovery/Dockerfile",
-              "size": 4568
+              "size": 4570
             },
             {
               "digest": "sha256:928d977c4d3217f515e09ff7b1744251156540f89cf98b187fa49261760ef556",
@@ -19439,18 +19424,17 @@
         }
       },
       "artifact": {
-        "ref": "docker.io/yyhuni/lunafox-engine-runtime-website-discovery@sha256:e4f922650b601e0ce460ee4ca7a6da28bcd908b62efd61ea5a2ab1791f8782c9",
-        "digest": "sha256:e4f922650b601e0ce460ee4ca7a6da28bcd908b62efd61ea5a2ab1791f8782c9",
+        "ref": "docker.io/yyhuni/lunafox-engine-runtime-website-discovery@sha256:881cd07d43ec8f27551ce70511cb9a648f098016cf959413b476dac4dfe71e67",
+        "digest": "sha256:881cd07d43ec8f27551ce70511cb9a648f098016cf959413b476dac4dfe71e67",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.241",
-        "publicMergeCommit": "9175a4fda6b1099ac926953aaac0c4a2630c247f",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "engine-runtime-evidence/engine-lunafox-website_discovery.json",
@@ -19466,13 +19450,13 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:5223bc30924c6ca6e7076c1a03d9d16752f03961c3addd047faceb0380af3f6f",
+        "digest": "sha256:8dd279b29a63dc56ad5180ba63c736390921a17e064597d92dfc4430f1a2c548",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
             {
-              "identity": "sha256:56ff6d36d4eb3db13a741b342ec466f121480b5edded42e4b7ee850ce7a418ee",
-              "ref": "debian:bookworm-20260112-slim",
+              "identity": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+              "ref": "debian:bookworm-20261123-slim",
               "resolved": true
             }
           ],
@@ -19533,7 +19517,7 @@
               "size": 20109028
             },
             {
-              "digest": "sha256:7a3b440c3cc79c9c1d75099b07afacabec805dfe4117862e7faa0804f66f9107",
+              "digest": "sha256:10e23cdbf44ea94697d1d0645d6f4f4245cfcd3cf93593d6a08d0dc85ef49046",
               "mode": 420,
               "path": "docker/agent/Dockerfile",
               "size": 2353
@@ -19550,18 +19534,17 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-agent@sha256:a8ab05614178ebcf04d523b2c810c5390ea01437e90985a83ff40185d61e8eb0",
-        "digest": "sha256:a8ab05614178ebcf04d523b2c810c5390ea01437e90985a83ff40185d61e8eb0",
+        "ref": "ghcr.io/yyhuni/lunafox-agent@sha256:463fd6aa9d807005e6c94feac66f7f409f190b16b3e70f75b3a56401aef86441",
+        "digest": "sha256:463fd6aa9d807005e6c94feac66f7f409f190b16b3e70f75b3a56401aef86441",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.236",
-        "publicMergeCommit": "315b7c7fd485db091e9b4545fe309aab199e4228",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "runtime-evidence/agent.json",
@@ -19577,13 +19560,13 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:1f1bf881a05206403fb51700441ee29e72c49ed4d41658b5221fe4a8046d73a0",
+        "digest": "sha256:b4a6604ef54e8448ae9b55d5ca974f2bc4a193a1dd63b69208f86eb49c367655",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
             {
-              "identity": "sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40",
-              "ref": "alpine:3.23.5",
+              "identity": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+              "ref": "alpine:3.23.8",
               "resolved": true
             },
             {
@@ -20385,7 +20368,7 @@
               "size": 7940
             },
             {
-              "digest": "sha256:9dbcdd1f53220dceadc83475b1072d34697e943730d9a35f927da610c620c267",
+              "digest": "sha256:9b01bfa98c6fb2b7fdc21ca7869f7608e3ed03b5c299ea6da58d6ae908ea961d",
               "mode": 420,
               "path": "docker/bootstrap/Dockerfile",
               "size": 2153
@@ -21129,10 +21112,10 @@
               "size": 5335
             },
             {
-              "digest": "sha256:edcc2374c82ee23c41559381824304205dc99a6f04d05894d77fa46eb94703e7",
+              "digest": "sha256:ec8897c341d2980781abfdde66cda47d36e4ee289c5f9302bc1d0dd43570cbb7",
               "mode": 420,
               "path": "server/internal/bootstrap/engine_bootstrap.go",
-              "size": 7717
+              "size": 7311
             },
             {
               "digest": "sha256:1c4b76ad985af225786ede3b7e63c0042c7a8ed492cfbac9f8cb813c83f7463d",
@@ -21165,10 +21148,10 @@
               "size": 5425
             },
             {
-              "digest": "sha256:fbaec694841b40292a0f0e101fabfb15ba79f0412376c39bf67378ab95f0854a",
+              "digest": "sha256:dc2f8b6a33cc996ebcdda62ae12e9de5b5e040a4f19ec8cacb8d7617b694a99e",
               "mode": 420,
               "path": "server/internal/bootstrap/infra.go",
-              "size": 12650
+              "size": 12027
             },
             {
               "digest": "sha256:c01740b94e1d96935584272aef72f853b3ed3d3d8203fde20383664f43921be4",
@@ -22149,10 +22132,10 @@
               "size": 24577
             },
             {
-              "digest": "sha256:378e81a41154b70be30e61e308c0b978b1a9f43275befb6e83cc80ca32a22ee0",
+              "digest": "sha256:1ad85c97d7f89ce1de16b84892f55a7a681a5917914c632a3848b5642fe41289",
               "mode": 420,
               "path": "server/internal/engineinstall/README.md",
-              "size": 7329
+              "size": 7547
             },
             {
               "digest": "sha256:3e87eb1d72e7306fec1e9a2c37001bec74ba0709d57a094e8ebfb12d7f071595",
@@ -31292,8 +31275,8 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-bootstrap@sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec",
-        "digest": "sha256:fabef630383b859d684f764332cd622dd4160a66488a763c62002ba0dc62faec",
+        "ref": "ghcr.io/yyhuni/lunafox-bootstrap@sha256:8651a298ab4fdc0e9cbdab8b82cac086c37286223e398dd0f49f3f3e174de369",
+        "digest": "sha256:8651a298ab4fdc0e9cbdab8b82cac086c37286223e398dd0f49f3f3e174de369",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
@@ -31301,8 +31284,8 @@
       },
       "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.242",
-        "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "runtime-evidence/bootstrap.json",
@@ -31318,13 +31301,13 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:149a696043a837a06458b1eef9ccfa8ce60d664c67eb16c516ee62a813b41b8a",
+        "digest": "sha256:484c0cca6e91c36e8bd65aa9cdc0a95dd96ad1cacbd6e4e50d0039ec72ead950",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
             {
-              "identity": "sha256:7fddd9ddeae8196abf4a3ef2de34e11f7b1a722119f91f28ddf1e99dcafdf114",
-              "ref": "node:24.14.0-alpine",
+              "identity": "sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54",
+              "ref": "node:24.23.0-alpine",
               "resolved": true
             }
           ],
@@ -39249,7 +39232,7 @@
               "size": 2405
             },
             {
-              "digest": "sha256:6ca061d0dd039bcab4363d8c89e6b97047d184e32f9ba5a9fe7d8454675448df",
+              "digest": "sha256:646083aeb25dca29c0907da7a369a0ca98f5aa80686510a0cf58d1ac2e555568",
               "mode": 420,
               "path": "frontend/Dockerfile",
               "size": 1949
@@ -43334,18 +43317,17 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-frontend@sha256:00a3b9c234b2233310538c7fb7aabe5995143822a6cf8a2b723fe2678354cfdb",
-        "digest": "sha256:00a3b9c234b2233310538c7fb7aabe5995143822a6cf8a2b723fe2678354cfdb",
+        "ref": "ghcr.io/yyhuni/lunafox-frontend@sha256:8966a1eb2413338eecaa13d1a23de3637a42df8872018fc87f8d43b1ae3c4fc2",
+        "digest": "sha256:8966a1eb2413338eecaa13d1a23de3637a42df8872018fc87f8d43b1ae3c4fc2",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.234",
-        "publicMergeCommit": "e3727ce6df506940f97c8ae31a3e4fb9c8f6ad4a",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "runtime-evidence/frontend.json",
@@ -43361,13 +43343,13 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:c8098862207ff8dff617e12dccb6e0e4b0f3d972988eaa04842477b5cfd9bc75",
+        "digest": "sha256:740608dcde9e304b023ca81134e76e0fe7877e64f8deeee7b16451a70049c6ac",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
             {
-              "identity": "sha256:5b4900b042ccfa8b0a73df622c3a60f2322faeb2be800cbee5aa7b44d241649e",
-              "ref": "nginx:1.28.2-alpine",
+              "identity": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236",
+              "ref": "nginx:1.28.3-alpine",
               "resolved": true
             }
           ],
@@ -43384,7 +43366,7 @@
           "dockerignore": "",
           "files": [
             {
-              "digest": "sha256:d857801a47b28a1286561afb5857bc8ff0b9ecc6b907f58034a0d10536c67ea8",
+              "digest": "sha256:e62b2d3a84134a2adb489933d37fe0e497a2c4af80506c68afe3952c6d250f2d",
               "mode": 420,
               "path": "docker/nginx/Dockerfile",
               "size": 136
@@ -43407,18 +43389,17 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-nginx@sha256:cfa9901b8c6efad43fe73f7bbfe3f65eb1893e421d655194f7e46d184172c21d",
-        "digest": "sha256:cfa9901b8c6efad43fe73f7bbfe3f65eb1893e421d655194f7e46d184172c21d",
+        "ref": "ghcr.io/yyhuni/lunafox-nginx@sha256:aa3e57abce3947454ec45454f734c12c24b90b8e725eb1707d0a72833ad2e34b",
+        "digest": "sha256:aa3e57abce3947454ec45454f734c12c24b90b8e725eb1707d0a72833ad2e34b",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
         ]
       },
-      "disposition": "reused",
+      "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.176",
-        "publicMergeCommit": "64294aa8c3d5d9600376f10b4d60945ab0aa5f5c",
-        "compositionDigest": "sha256:1d0bbd36a38d5c4c1b096ba6b509e0c2d49649459d621789901e040cd0d8afdc"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "runtime-evidence/nginx.json",
@@ -43434,7 +43415,7 @@
       "inputFingerprint": {
         "version": 2,
         "algorithm": "sha256-canonical-json-v1",
-        "digest": "sha256:782d8184e872ae9be3d46b4c86bbe2f2def7ac94daaf544c66a3cc92e22a1311",
+        "digest": "sha256:b64d59c281f42bd8db85fcf3ea10cceec23c76f3c96b5b08f2b80834a8a643ed",
         "baseImagesResolved": true,
         "inputs": {
           "baseImages": [
@@ -44962,10 +44943,10 @@
               "size": 5335
             },
             {
-              "digest": "sha256:edcc2374c82ee23c41559381824304205dc99a6f04d05894d77fa46eb94703e7",
+              "digest": "sha256:ec8897c341d2980781abfdde66cda47d36e4ee289c5f9302bc1d0dd43570cbb7",
               "mode": 420,
               "path": "server/internal/bootstrap/engine_bootstrap.go",
-              "size": 7717
+              "size": 7311
             },
             {
               "digest": "sha256:1c4b76ad985af225786ede3b7e63c0042c7a8ed492cfbac9f8cb813c83f7463d",
@@ -44998,10 +44979,10 @@
               "size": 5425
             },
             {
-              "digest": "sha256:fbaec694841b40292a0f0e101fabfb15ba79f0412376c39bf67378ab95f0854a",
+              "digest": "sha256:dc2f8b6a33cc996ebcdda62ae12e9de5b5e040a4f19ec8cacb8d7617b694a99e",
               "mode": 420,
               "path": "server/internal/bootstrap/infra.go",
-              "size": 12650
+              "size": 12027
             },
             {
               "digest": "sha256:c01740b94e1d96935584272aef72f853b3ed3d3d8203fde20383664f43921be4",
@@ -45982,10 +45963,10 @@
               "size": 24577
             },
             {
-              "digest": "sha256:378e81a41154b70be30e61e308c0b978b1a9f43275befb6e83cc80ca32a22ee0",
+              "digest": "sha256:1ad85c97d7f89ce1de16b84892f55a7a681a5917914c632a3848b5642fe41289",
               "mode": 420,
               "path": "server/internal/engineinstall/README.md",
-              "size": 7329
+              "size": 7547
             },
             {
               "digest": "sha256:3e87eb1d72e7306fec1e9a2c37001bec74ba0709d57a094e8ebfb12d7f071595",
@@ -55125,8 +55106,8 @@
         }
       },
       "artifact": {
-        "ref": "ghcr.io/yyhuni/lunafox-server@sha256:7b0aa893c6063fe265fd580b90769fe01a982d28bb3566ef43724c448f704b88",
-        "digest": "sha256:7b0aa893c6063fe265fd580b90769fe01a982d28bb3566ef43724c448f704b88",
+        "ref": "ghcr.io/yyhuni/lunafox-server@sha256:942dc96d5a5e6dfe6c6e1dec2d229d3f0c55173510b7e81833c88d3cded027da",
+        "digest": "sha256:942dc96d5a5e6dfe6c6e1dec2d229d3f0c55173510b7e81833c88d3cded027da",
         "platforms": [
           "linux/amd64",
           "linux/arm64"
@@ -55134,8 +55115,8 @@
       },
       "disposition": "built",
       "sourceRelease": {
-        "tag": "v0.0.1-alpha.242",
-        "publicMergeCommit": "648759ad3a4b402dafbf76d9d04bd7bc0ec5a9de"
+        "tag": "v0.0.1-alpha.244",
+        "publicMergeCommit": "02233bc7a5959a98c595bcab5873082f5dd78701"
       },
       "evidence": {
         "image": "runtime-evidence/server.json",
@@ -55150,7 +55131,7 @@
     "runtimeCompositionSchemaVersion": 1
   },
   "manifestBinding": {
-    "manifestDigest": "sha256:f34384840bc855e77bf6dc7edf3db6827fb6e4a34113d37e54c2ae461efbc5d3"
+    "manifestDigest": "sha256:3b9c0dd117aff25b1b8a6105e22482038be4b0c06ba404a16b5eda7493d36d79"
   },
-  "compositionDigest": "sha256:362a849dd58fd15fc08908d2d910e80c1ed1412828a2b86bfa5d8b38497cefe8"
+  "compositionDigest": "sha256:115fd543bb351a3af5aa30820508a2b1b980c0f6b4f8007b0f8b6f3b4ad9a709"
 }
