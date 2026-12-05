@@ -7,12 +7,12 @@
     "value": "sha256:02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86"
   },
   "sourceRelease": {
-    "tag": "v0.0.1-alpha.242"
+    "tag": "v0.0.1-alpha.243"
   },
   "sourceRepository": "yyhuni/lunafox-private",
   "destinationRepository": "yyhuni/lunafox",
-  "sourceRevision": "f36129aa2efd75d3ea6d48b814aead057a55ba45",
-  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
+  "sourceRevision": "91b405447de4918ff8582f8b9fe1d2192299bd75",
+  "sourceRevisionDigest": "sha256:e35ff659d6f7803fe37ffcd07efb8854d83578a1930df6f89d5ca10b9c9da259",
   "publicTreePath": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86",
   "platforms": [
     "linux/amd64",

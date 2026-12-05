@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "exporterVersion": "public-exporter/v1",
-  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
-  "releaseTag": "v0.0.1-alpha.242",
+  "sourceRevisionDigest": "sha256:e35ff659d6f7803fe37ffcd07efb8854d83578a1930df6f89d5ca10b9c9da259",
+  "releaseTag": "v0.0.1-alpha.243",
   "generatedReadOnly": true,
   "excludedPaths": [
     ".env",
@@ -57,7 +57,7 @@
       "type": "file",
       "mode": "0644",
       "size": 431,
-      "sha256": "dc3ada18026af64b513c5b87a703cb3d64578c5e361a4332005d054b68df9b1f"
+      "sha256": "66b244f6af5af5d4844935286a2813ab0ba7e49dec2623fcd7e1917dd121ee9f"
     },
     {
       "path": "README.en.md",
@@ -78,7 +78,7 @@
       "type": "file",
       "mode": "0644",
       "size": 3012,
-      "sha256": "01999f0af36a0afe7bb5b646853c84eca14ae77bd11f0b42781cb0d4c6c66552"
+      "sha256": "6ed531718d04e64ace08f458e3a5a400b02ec4fca0d10cd76cb146357113ca43"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/agent-bundle.sha256",
@@ -91,8 +91,8 @@
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/agent-bundle.sigstore.json",
       "type": "file",
       "mode": "0644",
-      "size": 9181,
-      "sha256": "89d3e15bf18001e43cdce2bdd07b93997f75dfaed295eb2ea1c8714d90292133"
+      "size": 9201,
+      "sha256": "783d3a59fbcca29d59c6aa507d110e2a164b663b986bb1a98e501577c5657a14"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/lunafox-agent-linux-amd64",
@@ -18260,6 +18260,13 @@
       "sha256": "38dba77be2aca329a0b85ae6a4459cce83d0271a754bebbf813fbf0a01381654"
     },
     {
+      "path": "release-notes/v0.0.1-alpha.243.md",
+      "type": "file",
+      "mode": "0644",
+      "size": 938,
+      "sha256": "23c78dcfe71f1dbd5e4f8f0fb895240a2fceadf218f01d44a54cdf75b20d8b92"
+    },
+    {
       "path": "resources/alloy/config.alloy",
       "type": "file",
       "mode": "0644",
@@ -19516,8 +19523,8 @@
       "path": "server/internal/bootstrap/engine_bootstrap.go",
       "type": "file",
       "mode": "0644",
-      "size": 7717,
-      "sha256": "edcc2374c82ee23c41559381824304205dc99a6f04d05894d77fa46eb94703e7"
+      "size": 7311,
+      "sha256": "ec8897c341d2980781abfdde66cda47d36e4ee289c5f9302bc1d0dd43570cbb7"
     },
     {
       "path": "server/internal/bootstrap/engine_bootstrap_test.go",
@@ -19558,8 +19565,8 @@
       "path": "server/internal/bootstrap/infra.go",
       "type": "file",
       "mode": "0644",
-      "size": 12650,
-      "sha256": "fbaec694841b40292a0f0e101fabfb15ba79f0412376c39bf67378ab95f0854a"
+      "size": 12027,
+      "sha256": "dc2f8b6a33cc996ebcdda62ae12e9de5b5e040a4f19ec8cacb8d7617b694a99e"
     },
     {
       "path": "server/internal/bootstrap/infra_test.go",
@@ -20664,8 +20671,8 @@
       "path": "server/internal/engineinstall/README.md",
       "type": "file",
       "mode": "0644",
-      "size": 7329,
-      "sha256": "378e81a41154b70be30e61e308c0b978b1a9f43275befb6e83cc80ca32a22ee0"
+      "size": 7547,
+      "sha256": "1ad85c97d7f89ce1de16b84892f55a7a681a5917914c632a3848b5642fe41289"
     },
     {
       "path": "server/internal/engineinstall/cache_installer.go",
