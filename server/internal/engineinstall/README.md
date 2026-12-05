@@ -8,7 +8,9 @@
 
 - OCI client: `oras.land/oras-go/v2`。生产代码不得调用 `oras` CLI。
 - 发布者签名可作为第一方发行流水线的证据保留，但通用安装器不解释它，也不以它、
-  GitHub OIDC、Registry allowlist、Engine namespace 或 repository 命名决定准入。
+  GitHub OIDC、Registry allowlist、Engine namespace 或 repository 命名决定准入。公开
+  bootstrap 与 operator 安装路径同样不以签名为准入：签名材料不可发现或不可达不影响
+  安装，发布侧匿名验签仍必须对签名完整性、身份或传输错误立即失败。
 - 普通 Server 运维安装与 production bootstrap 保持匿名 HTTPS。配置
   `ENGINE_INSTALL_REGISTRY=host[:port]` 时，Package、Runtime Image 和签名材料从该源读取，
   保留原 repository/digest 与发布身份；不回退到未配置的官方源。镜像源须同步 OCI referrers

@@ -67,24 +67,10 @@ func RunEngineBootstrap(ctx context.Context, cfg *config.Config, migrationsFS em
 	if err := database.RunMigrations(sqlDB); err != nil {
 		return err
 	}
-	var signatureVerifier engineinstall.DigestReferenceSignatureVerifier
-	if !installConfig.DevelopmentMode {
-		signatureVerifier, err = engineinstall.NewProductionSigstoreKeylessVerifier(engineinstall.SigstoreKeylessPolicy{
-			Repository: "yyhuni/lunafox",
-			Workflow:   ".github/workflows/public-validate.yml",
-			RefPattern: "refs/heads/main",
-		})
-		if err != nil {
-			return fmt.Errorf("initialize public Engine signature verifier: %w", err)
-		}
-	}
-	if signatureVerifier != nil {
-		signatureVerifier, err = engineinstall.WithSignatureRegistry(signatureVerifier, policy.transportRegistry)
-		if err != nil {
-			return err
-		}
-	}
-
+	// Admission is decided by the canonical envelope, the pinned digest and the
+	// package content contract. Publisher signatures stay publisher evidence:
+	// gating installs on them couples every deployment to one Registry's
+	// referrer availability, and the spec forbids using them for admission.
 	puller, err := engineinstall.NewORASPackagePuller(engineinstall.ORASPackagePullerOptions{
 		MaxManifestBytes:     engineInstallMaxManifestBytes,
 		MaxPackageLayerBytes: installConfig.MaxPackageBytes,
@@ -101,7 +87,6 @@ func RunEngineBootstrap(ctx context.Context, cfg *config.Config, migrationsFS em
 		AllowPlainHTTP:                 policy.allowPlainHTTP,
 		DevelopmentRegistryTransport:   policy.runtimeImageRegistryTransport,
 		AllowDevelopmentSinglePlatform: policy.allowDevelopmentSinglePlatform,
-		SignatureVerifier:              signatureVerifier,
 		TransportRegistry:              policy.transportRegistry,
 	})
 	if err != nil {
@@ -111,7 +96,6 @@ func RunEngineBootstrap(ctx context.Context, cfg *config.Config, migrationsFS em
 		puller,
 		engineinstall.CacheInstaller{Root: cfg.Storage.EnginePackageCacheRoot, MaxArchiveBytes: installConfig.MaxPackageBytes},
 		runtimeImageVerifier,
-		signatureVerifier,
 	)
 	if err != nil {
 		return err

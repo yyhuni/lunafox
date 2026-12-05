@@ -4,7 +4,7 @@
   "exporterVersion": "public-exporter/v1",
   "sourceRepository": "yyhuni/lunafox-private",
   "destinationRepository": "yyhuni/lunafox",
-  "releaseTag": "v0.0.1-alpha.242",
-  "sourceRevisionDigest": "sha256:64a8c5baf2cbfc1b585fefd625a615b044d0479d4879cb9572ce27e1668dc203",
+  "releaseTag": "v0.0.1-alpha.243",
+  "sourceRevisionDigest": "sha256:e35ff659d6f7803fe37ffcd07efb8854d83578a1930df6f89d5ca10b9c9da259",
   "privateProvenance": "retained in the protected private release evidence; not present in public Git"
 }

@@ -129,27 +129,12 @@ func initInfra(cfg *config.Config, migrationsFS embed.FS) *infra {
 	if err != nil {
 		pkg.Fatal("Operator Engine Package installer configuration is invalid", zap.Error(err))
 	}
-	var operatorSignatureVerifier engineinstall.DigestReferenceSignatureVerifier
-	if !cfg.EngineInstall.DevelopmentMode {
-		operatorSignatureVerifier, err = engineinstall.NewProductionSigstoreKeylessVerifier(engineinstall.SigstoreKeylessPolicy{
-			Repository: "yyhuni/lunafox",
-			Workflow:   ".github/workflows/public-validate.yml",
-			RefPattern: "refs/heads/main",
-		})
-		if err != nil {
-			pkg.Fatal("Public Engine signature verifier configuration is invalid", zap.Error(err))
-		}
-	}
-	if operatorSignatureVerifier != nil {
-		operatorSignatureVerifier, err = engineinstall.WithSignatureRegistry(operatorSignatureVerifier, cfg.EngineInstall.Registry)
-		if err != nil {
-			pkg.Fatal("Engine signature transport configuration is invalid", zap.Error(err))
-		}
-	}
+	// Operator installation admits a package from its canonical envelope, pinned
+	// digest and content contract only. A signature identity is publisher
+	// evidence here, not an operator-supplied trust prerequisite.
 	operatorRuntimeVerifier, err := engineinstall.NewRuntimeImageIndexVerifier(engineinstall.RuntimeImageIndexVerifierOptions{
 		MaxIndexBytes:       engineInstallMaxIndexBytes,
 		PerCandidateTimeout: engineInstallCandidateTimeout,
-		SignatureVerifier:   operatorSignatureVerifier,
 		TransportRegistry:   cfg.EngineInstall.Registry,
 	})
 	if err != nil {
@@ -159,7 +144,6 @@ func initInfra(cfg *config.Config, migrationsFS embed.FS) *infra {
 		operatorPuller,
 		engineinstall.CacheInstaller{Root: cfg.Storage.EnginePackageCacheRoot, MaxArchiveBytes: cfg.EngineInstall.MaxPackageBytes},
 		operatorRuntimeVerifier,
-		operatorSignatureVerifier,
 	)
 	if err != nil {
 		pkg.Fatal("Operator Engine installer configuration is invalid", zap.Error(err))
