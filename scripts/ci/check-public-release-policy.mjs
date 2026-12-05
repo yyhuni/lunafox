@@ -741,7 +741,7 @@ function assertPrivateWorkflow(workflow, policy, publisherSource = "", autoMerge
     "validate-public-documentation.mjs", "documentation-validation.json", "final-documentation-validation.json",
     "go -C agent test ./... -count=1", "scripts/ci/export-public-repository.mjs", "scripts/ci/build-agent-binaries.sh",
     "verify-agent-binary-bundle.mjs", "cosign verify-blob", "agent-bundle.sigstore.json", "id-token: write",
-    "PUBLIC_TREE_PATH: agent/bin/${{ steps.agent_input.outputs.agent_artifact_id }}", "tar --exclude='./.git/hooks'", "public-export.tar.gz", "actions/upload-artifact@v4",
+    "PUBLIC_TREE_PATH: agent/bin/${{ steps.agent_input.outputs.agent_artifact_id }}", "tar --exclude='./.git/hooks'", "public-export.tar.gz", "actions/cache/save@v4",
   ]) if (!preparation.includes(required)) fail(`prepare-release-inputs is missing ${required}`);
   const earlyWorkflowCheck = preparation.indexOf("Verify public workflow before Agent preparation");
   if (earlyWorkflowCheck < 0 || earlyWorkflowCheck > preparation.indexOf("actions/setup-go@v5") ||
@@ -750,7 +750,7 @@ function assertPrivateWorkflow(workflow, policy, publisherSource = "", autoMerge
     fail("public workflow compatibility must fail before expensive Agent preparation");
   }
   if (/publish-agent-bundle-asset|agent-input-|staging|private-runner-preflight|tests-gate|docker buildx build/.test(preparation)) fail("prepare-release-inputs must not retain staging Asset or duplicate image/preflight work");
-  if (!publisher.includes("needs: [prepare-release-inputs, validate-tag, public-release-authorization, private-trusted-runner-boundary]") || !publisher.includes("actions/download-artifact@v4") || !publisher.includes("publish-public-export.mjs")) fail("public export PR must consume the complete prepared tree artifact");
+  if (!publisher.includes("needs: [prepare-release-inputs, validate-tag, public-release-authorization, private-trusted-runner-boundary]") || !publisher.includes("actions/cache/restore@v4") || !publisher.includes("fail-on-cache-miss: true") || !publisher.includes("publish-public-export.mjs")) fail("public export PR must consume the complete prepared tree through a fail-closed handoff");
   if (!publisher.includes("public-release-authorization") || !publisher.includes("needs.public-release-authorization.outputs.enabled == 'true'")) fail("public export PR creation must require explicit release authorization");
   if (!autoMerge.includes("public-release-authorization") || !autoMerge.includes("needs.public-release-authorization.outputs.enabled == 'true'")) fail("public auto-merge must require explicit release authorization");
   if (!publisher.includes("environment: release") || !publisher.includes("LUNAFOX_PUBLIC_REPO_APP_TOKEN") || publisher.includes("GITHUB_TOKEN") || publisher.includes("GITHUB_PAT") || /\bPAT\b/.test(publisher)) fail("public exporter publisher must use only the protected destination App token");

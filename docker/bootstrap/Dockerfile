@@ -32,7 +32,7 @@ RUN --mount=type=cache,target=/go/pkg/mod,sharing=locked \
     go build -trimpath -buildvcs=false -o /out/server ./cmd/server && \
     go build -trimpath -buildvcs=false -o /out/lunafox-upgrader ./cmd/lunafox-upgrader
 
-FROM alpine:3.23.5
+FROM alpine:3.23.8
 
 RUN apk add --no-cache \
     bash \
