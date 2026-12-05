@@ -3,7 +3,7 @@
 # This wrapper accepts one immutable Agent bundle selected by its complete
 # source input fingerprint. Metadata beside the executables is verified
 # before the build and intentionally never becomes an OCI image input.
-FROM debian:bookworm-20260112-slim
+FROM debian:bookworm-20261123-slim
 
 ARG TARGETARCH
 ARG AGENT_ARTIFACT_ID

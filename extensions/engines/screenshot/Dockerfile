@@ -4,7 +4,7 @@
 
 ARG ENGINE_GO_VERSION=1.26
 ARG TOOLS_GO_VERSION=1.26
-ARG UBUNTU_BASE=public.ecr.aws/docker/library/debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818
+ARG UBUNTU_BASE=public.ecr.aws/docker/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 ARG ENGINE_IMAGE_VERSION
 ARG ENGINE_IMAGE_SOURCE=https://github.com/yyhuni/lunafox
 ARG HTTPX_VERSION=v1.10.0

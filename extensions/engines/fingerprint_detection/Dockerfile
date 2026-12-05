@@ -5,7 +5,7 @@
 # The Runtime Image builds and starts only the generated Engine API v2 author
 # facade; no legacy runtime.v1 server entrypoint is included.
 ARG ENGINE_GO_VERSION=1.26
-ARG UBUNTU_BASE=public.ecr.aws/docker/library/ubuntu:noble-20260113
+ARG UBUNTU_BASE=public.ecr.aws/docker/library/ubuntu:noble-20261120.1
 ARG ENGINE_IMAGE_VERSION
 ARG ENGINE_IMAGE_SOURCE=https://github.com/yyhuni/lunafox
 ARG OBSERVER_WARD_VERSION=v2026.6.28-lunafox.1

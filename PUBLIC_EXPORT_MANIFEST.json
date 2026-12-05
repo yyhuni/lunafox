@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "exporterVersion": "public-exporter/v1",
-  "sourceRevisionDigest": "sha256:e35ff659d6f7803fe37ffcd07efb8854d83578a1930df6f89d5ca10b9c9da259",
-  "releaseTag": "v0.0.1-alpha.243",
+  "sourceRevisionDigest": "sha256:750c74355749a7de4c8b214b8e34e648942b7551a65cd3e2309512697a3df2a9",
+  "releaseTag": "v0.0.1-alpha.244",
   "generatedReadOnly": true,
   "excludedPaths": [
     ".env",
@@ -57,7 +57,7 @@
       "type": "file",
       "mode": "0644",
       "size": 431,
-      "sha256": "66b244f6af5af5d4844935286a2813ab0ba7e49dec2623fcd7e1917dd121ee9f"
+      "sha256": "678b6dc83e7a51241fde344fb937d569721c5df030ffc2d4db5365b526cdb06f"
     },
     {
       "path": "README.en.md",
@@ -78,7 +78,7 @@
       "type": "file",
       "mode": "0644",
       "size": 3012,
-      "sha256": "6ed531718d04e64ace08f458e3a5a400b02ec4fca0d10cd76cb146357113ca43"
+      "sha256": "5ccb4e594d47054e989d788490b5c1741920f1848fa06bd5cca3de8ef9703cfe"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/agent-bundle.sha256",
@@ -91,8 +91,8 @@
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/agent-bundle.sigstore.json",
       "type": "file",
       "mode": "0644",
-      "size": 9201,
-      "sha256": "783d3a59fbcca29d59c6aa507d110e2a164b663b986bb1a98e501577c5657a14"
+      "size": 9173,
+      "sha256": "27fa203f4293587f8734bb4338583e092bc3f6ab10a8885e2fa38ba5b2bf303e"
     },
     {
       "path": "agent/bin/sha256-02c703cc3a046aebdff6091cf750a2b6036ce48a3a8295a38aa6a26ff8245a86/lunafox-agent-linux-amd64",
@@ -1093,14 +1093,14 @@
       "type": "file",
       "mode": "0644",
       "size": 2353,
-      "sha256": "7a3b440c3cc79c9c1d75099b07afacabec805dfe4117862e7faa0804f66f9107"
+      "sha256": "10e23cdbf44ea94697d1d0645d6f4f4245cfcd3cf93593d6a08d0dc85ef49046"
     },
     {
       "path": "docker/bootstrap/Dockerfile",
       "type": "file",
       "mode": "0644",
       "size": 2153,
-      "sha256": "9dbcdd1f53220dceadc83475b1072d34697e943730d9a35f927da610c620c267"
+      "sha256": "9b01bfa98c6fb2b7fdc21ca7869f7608e3ed03b5c299ea6da58d6ae908ea961d"
     },
     {
       "path": "docker/bootstrap/bootstrap.sh",
@@ -1128,7 +1128,7 @@
       "type": "file",
       "mode": "0644",
       "size": 136,
-      "sha256": "d857801a47b28a1286561afb5857bc8ff0b9ecc6b907f58034a0d10536c67ea8"
+      "sha256": "e62b2d3a84134a2adb489933d37fe0e497a2c4af80506c68afe3952c6d250f2d"
     },
     {
       "path": "docker/nginx/nginx.conf",
@@ -1463,8 +1463,8 @@
       "path": "extensions/engines/directory_scan/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 4791,
-      "sha256": "67960bb2ae45900c0369a89ecf42b547e68392936e68b9f66d0fe1ea0907fd16"
+      "size": 4793,
+      "sha256": "ad2afb0aa03a47e0cedd80104b3466b029fea2f38f3f32f1426a5b55e69c2ad6"
     },
     {
       "path": "extensions/engines/directory_scan/README.md",
@@ -1792,8 +1792,8 @@
       "path": "extensions/engines/fingerprint_detection/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 6252,
-      "sha256": "065ccdd9a3357330fbb1e43ede20aca7de916e4e6b40415eb07bfd8146876bba"
+      "size": 6254,
+      "sha256": "1bbb01b789410e9ac679f7a7cbe9f3cd5d3167a8bd0fec94fdd47936168da18d"
     },
     {
       "path": "extensions/engines/fingerprint_detection/README.md",
@@ -1988,8 +1988,8 @@
       "path": "extensions/engines/nuclei_vulnerability/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 5048,
-      "sha256": "ef6868f9bb5c992a144dea2213a64b335dc164a2599bbb480fd53ee5bc23051c"
+      "size": 5050,
+      "sha256": "8f307fd02496a840757cdfb24edc3cf5e67bf671f728ffbf5dbf2d4711ed0733"
     },
     {
       "path": "extensions/engines/nuclei_vulnerability/README.md",
@@ -2219,8 +2219,8 @@
       "path": "extensions/engines/port_scan/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 4946,
-      "sha256": "f8b5c4bb918058875ec9258c3fe4b2c1f32debcb510b2aecb0d6b4fb9d195f11"
+      "size": 4948,
+      "sha256": "cc73b803edd945675151b07167512c0b7538b710ad415c772b23766d0e6beb19"
     },
     {
       "path": "extensions/engines/port_scan/README.md",
@@ -2486,7 +2486,7 @@
       "type": "file",
       "mode": "0644",
       "size": 9085,
-      "sha256": "dbb633f1442f60866a00b2ad11a6249bd26984e43adc38dfa0fc84efc0b063b7"
+      "sha256": "b4ca2eea0e450ff928ad9f8cabfe5791fadd21c507b8716c0620a97d5ca74d89"
     },
     {
       "path": "extensions/engines/screenshot/README.md",
@@ -2702,8 +2702,8 @@
       "path": "extensions/engines/subdomain_discovery/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 6876,
-      "sha256": "aec3ca709daf7c3336493660c6518cdbfb416a443f701c491d7c3fa20fdccbea"
+      "size": 6878,
+      "sha256": "09fd4ef095a5177291e667a76c80410630ffe34931c2f6ad4b90200a762d8921"
     },
     {
       "path": "extensions/engines/subdomain_discovery/README.md",
@@ -3038,8 +3038,8 @@
       "path": "extensions/engines/url_collection/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 5673,
-      "sha256": "5d857f9d5a837b720a476f115d25d720f4ce246c392c59d7e61007adde145ebb"
+      "size": 5675,
+      "sha256": "310ffc73210f56d28e0a640085ca753f7a875fa49d0ef998d9d67ffd7f2dee53"
     },
     {
       "path": "extensions/engines/url_collection/README.md",
@@ -3304,8 +3304,8 @@
       "path": "extensions/engines/website_discovery/Dockerfile",
       "type": "file",
       "mode": "0644",
-      "size": 4568,
-      "sha256": "e51cf399c341739b16583df1bb53e036137ab8a5e44d2a836128f8f3c985d94b"
+      "size": 4570,
+      "sha256": "a1f8708ab15f32c365b6fce3dd47a93c590909c33df94bcaa3f821741833a261"
     },
     {
       "path": "extensions/engines/website_discovery/README.md",
@@ -3585,7 +3585,7 @@
       "type": "file",
       "mode": "0644",
       "size": 1949,
-      "sha256": "6ca061d0dd039bcab4363d8c89e6b97047d184e32f9ba5a9fe7d8454675448df"
+      "sha256": "646083aeb25dca29c0907da7a369a0ca98f5aa80686510a0cf58d1ac2e555568"
     },
     {
       "path": "frontend/README.md",
@@ -18267,6 +18267,13 @@
       "sha256": "23c78dcfe71f1dbd5e4f8f0fb895240a2fceadf218f01d44a54cdf75b20d8b92"
     },
     {
+      "path": "release-notes/v0.0.1-alpha.244.md",
+      "type": "file",
+      "mode": "0644",
+      "size": 1400,
+      "sha256": "36826b48094f39a61103023e6fd2523fa14822575eb6e9e0d6d6cd180e258bc0"
+    },
+    {
       "path": "resources/alloy/config.alloy",
       "type": "file",
       "mode": "0644",
@@ -18403,8 +18410,8 @@
       "path": "scripts/ci/check-public-release-policy.mjs",
       "type": "file",
       "mode": "0644",
-      "size": 129888,
-      "sha256": "e3dc30d9be3120555d70f8d6ee7156f7c15dc794d46b063a30d659b62bf6acfc"
+      "size": 129951,
+      "sha256": "c79080b880669bff1ecd57f28d47c3e7a80a65c0a57defbcce12d396a210c1ce"
     },
     {
       "path": "scripts/ci/component-evidence-bundle-selftest.mjs",
