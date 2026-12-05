@@ -3763,3 +3763,32 @@ jobs:
           NEXT_PUBLIC_USE_MOCK: "true"
           NEXT_PUBLIC_SKIP_AUTH: "true"
         run: node "$GITHUB_WORKSPACE/scripts/ci/deploy-vercel-demo.mjs"
+
+  # GHCR package versions never expire and share the plan's artifact storage
+  # quota with Actions artifacts. Without reclaim, history from every build
+  # eventually fills that quota and `upload-artifact` starts failing with
+  # "Artifact storage quota has been hit" in unrelated workflows. Reclaim runs
+  # after the release manifest exists so the keep set is derived from facts.
+  prune-superseded-container-versions:
+    name: Reclaim Superseded Container Versions
+    needs: [publication-intent, publish-final-release]
+    if: always() && needs.publication-intent.outputs.publish == 'true' && needs.publish-final-release.result == 'success'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim container versions superseded by published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Packages pushed by this workflow are not linked to the repository,
+          # so the repo-scoped API and GITHUB_TOKEN cannot address them. The
+          # reclaim step falls back to user-scoped endpoints with this token.
+          GHCR_PRUNE_TOKEN: ${{ secrets.GHCR_PRUNE_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PRUNE_APPLY: "true"
+        run: |
+          args=(--keep-releases 3 --retention-days 7)
+          if [ "${PRUNE_APPLY}" = "true" ]; then args+=(--apply); fi
+          node scripts/ci/prune-container-versions.mjs "${args[@]}"
